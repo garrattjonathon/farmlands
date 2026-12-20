@@ -2,3 +2,6 @@
 /.vs/
 /Farmlands/obj/
 /Farmlands/wwwroot/lib/
+**/bin/
+**/obj/
+.vs/

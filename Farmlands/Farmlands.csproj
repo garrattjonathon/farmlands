@@ -1,9 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <ItemGroup>
+    <ProjectReference Include="..\Farmlands.Domain\Farmlands.Domain.csproj" />
+    <ProjectReference Include="..\Farmlands.Infrastructure\Farmlands.Infrastructure.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\product-assistant-seed.json" Link="product-assistant-seed.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>
