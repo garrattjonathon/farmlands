@@ -55,19 +55,14 @@ public sealed record StoreId
 
 public sealed record CustomerId
 {
-    private static readonly Regex Pattern = new(@"^CUST-[0-9]{4}\z", RegexOptions.CultureInvariant);
+    private CustomerId(int value) => Value = value;
 
-    private CustomerId(string value) => Value = value;
+    public int Value { get; }
 
-    public string Value { get; }
+    public static CustomerId Create(int value) =>
+        value > 0 ? new CustomerId(value) : throw new ArgumentOutOfRangeException(nameof(value), value, "A customer id must be positive.");
 
-    public static CustomerId Create(string? value)
-    {
-        var normalised = Guard.NotBlank(value, nameof(value)).ToUpperInvariant();
-        return new CustomerId(Guard.Matches(normalised, Pattern, "a code like CUST-1001", nameof(value)));
-    }
-
-    public override string ToString() => Value;
+    public override string ToString() => Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 }
 
 public sealed record Tag

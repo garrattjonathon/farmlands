@@ -1,4 +1,5 @@
 using Farmlands.Domain.Catalog;
+using Farmlands.Domain.Customers;
 using Farmlands.Domain.Lists;
 using Farmlands.Domain.ValueObjects;
 
@@ -56,7 +57,7 @@ public class SavedListTests
     private static SavedList Make(IEnumerable<SavedListItem>? items = null, string name = "Back paddock fence", DateTimeOffset? created = null) =>
         SavedList.Create(
             ListId.New(),
-            CustomerId.Create("CUST-1001"),
+            CustomerId.Create(1),
             StoreId.Create("STR-01"),
             name,
             created ?? Utc,
@@ -87,4 +88,26 @@ public class SavedListTests
     [Fact]
     public void Non_utc_creation_time_is_rejected() =>
         Assert.ThrowsAny<ArgumentException>(() => Make(created: new DateTimeOffset(2026, 11, 3, 10, 15, 0, TimeSpan.FromHours(13))));
+}
+
+public class CustomerTests
+{
+    [Fact]
+    public void Default_customer_is_Bob_with_id_1()
+    {
+        var customer = Customer.CreateDefault();
+        Assert.Equal(CustomerId.Create(1), customer.Id);
+        Assert.Equal(Customer.DefaultId, customer.Id);
+        Assert.Equal("Bob", customer.Name);
+    }
+
+    [Fact]
+    public void Create_trims_the_name() => Assert.Equal("Bob", Customer.Create(CustomerId.Create(2), "  Bob ").Name);
+
+    [Fact]
+    public void Blank_or_overlong_name_is_rejected()
+    {
+        Assert.ThrowsAny<ArgumentException>(() => Customer.Create(CustomerId.Create(2), " "));
+        Assert.ThrowsAny<ArgumentException>(() => Customer.Create(CustomerId.Create(2), new string('x', Customer.MaxNameLength + 1)));
+    }
 }

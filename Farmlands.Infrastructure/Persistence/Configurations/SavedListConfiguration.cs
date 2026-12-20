@@ -1,4 +1,5 @@
 using Farmlands.Domain.Catalog;
+using Farmlands.Domain.Customers;
 using Farmlands.Domain.Lists;
 using Farmlands.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
@@ -14,8 +15,8 @@ internal sealed class SavedListConfiguration : IEntityTypeConfiguration<SavedLis
         builder.HasKey(l => l.Id);
 
         builder.Property(l => l.Id).HasColumnName("id").HasConversion(ValueConverters.ListId).ValueGeneratedNever();
-        builder.Property(l => l.CustomerId).HasColumnName("customer_id").HasConversion(ValueConverters.CustomerId)
-            .HasMaxLength(20).IsUnicode(false).IsRequired();
+        builder.Property(l => l.CustomerId).HasColumnName("customer_id").HasConversion(ValueConverters.CustomerId).IsRequired();
+        builder.HasOne<Customer>().WithMany().HasForeignKey(l => l.CustomerId).OnDelete(DeleteBehavior.Restrict);
 
         // Stores are out of scope, so this stays a validated code with no foreign key.
         builder.Property(l => l.StoreId).HasColumnName("store_id").HasConversion(ValueConverters.StoreId)

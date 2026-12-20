@@ -13,7 +13,7 @@ internal static class ValueConverters
 
     public static readonly ValueConverter<ListId, Guid> ListId = new(v => v.Value, v => Domain.ValueObjects.ListId.Create(v));
 
-    public static readonly ValueConverter<CustomerId, string> CustomerId = new(v => v.Value, v => Domain.ValueObjects.CustomerId.Create(v));
+    public static readonly ValueConverter<CustomerId, int> CustomerId = new(v => v.Value, v => Domain.ValueObjects.CustomerId.Create(v));
 
     public static readonly ValueConverter<StoreId, string> StoreId = new(v => v.Value, v => Domain.ValueObjects.StoreId.Create(v));
 

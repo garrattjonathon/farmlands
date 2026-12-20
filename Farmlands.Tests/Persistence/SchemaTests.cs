@@ -17,6 +17,7 @@ public class SchemaTests
 
     [Theory]
     [InlineData("CREATE TABLE [categories]")]
+    [InlineData("CREATE TABLE [customers]")]
     [InlineData("CREATE TABLE [products]")]
     [InlineData("CREATE TABLE [product_tags]")]
     [InlineData("CREATE TABLE [saved_lists]")]
@@ -38,6 +39,8 @@ public class SchemaTests
     [InlineData("[attributes_json] nvarchar(max) NOT NULL")]
     [InlineData("[sku] varchar(20) NOT NULL")]
     [InlineData("[created_utc] datetimeoffset NOT NULL")]
+    [InlineData("[customer_id] int NOT NULL")]
+    [InlineData("FK_saved_lists_customers_customer_id")]
     [InlineData("[id] uniqueidentifier NOT NULL")]
     public void Uses_the_planned_column_names_and_types(string expected) => Assert.Contains(expected, Script);
 

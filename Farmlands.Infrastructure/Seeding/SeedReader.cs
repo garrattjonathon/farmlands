@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Farmlands.Domain.Catalog;
-using Farmlands.Domain.Lists;
 using Farmlands.Domain.ValueObjects;
 
 namespace Farmlands.Infrastructure.Seeding;
@@ -43,14 +42,13 @@ public static class SeedReader
         var errors = new List<string>();
         var categories = ReadCategories(file.Categories ?? [], errors);
         var products = ReadProducts(file.Products ?? [], categories.Select(c => c.Id).ToHashSet(), errors);
-        var lists = ReadLists(file.SavedLists ?? [], products, errors);
 
         if (errors.Count > 0)
         {
             throw new SeedValidationException(errors);
         }
 
-        return new SeedCatalog(categories, products, lists);
+        return new SeedCatalog(categories, products);
     }
 
     private static List<Category> ReadCategories(List<SeedCategory> rows, List<string> errors)
@@ -148,47 +146,6 @@ public static class SeedReader
         return products;
     }
 
-    private static List<SavedList> ReadLists(List<SeedList> rows, List<Product> products, List<string> errors)
-    {
-        var productIdBySku = products.ToDictionary(p => p.Sku, p => p.Id);
-        var lists = new List<SavedList>();
-        var seen = new HashSet<ListId>();
-
-        foreach (var row in rows)
-        {
-            try
-            {
-                var id = ListId.Create(Guid.TryParse(row.Id, out var guid) ? guid : Guid.Empty);
-                if (!seen.Add(id))
-                {
-                    throw new ArgumentException("duplicate list id.");
-                }
-
-                var items = (row.Items ?? []).Select(item =>
-                {
-                    var sku = Sku.Create(item.Sku);
-                    return productIdBySku.TryGetValue(sku, out var productId)
-                        ? new SavedListItem(productId, Quantity.Create(Need(item.Qty, "qty")))
-                        : throw new ArgumentException($"unknown SKU '{sku}'.");
-                }).ToList();
-
-                lists.Add(SavedList.Create(
-                    id,
-                    CustomerId.Create(row.CustomerId),
-                    StoreId.Create(row.StoreId),
-                    row.Name!,
-                    Need(row.CreatedUtc, "createdUtc"),
-                    items));
-            }
-            catch (ArgumentException exception)
-            {
-                errors.Add($"Saved list '{row.Id}': {exception.Message}");
-            }
-        }
-
-        return lists;
-    }
-
     private static T Need<T>(T? value, string field) where T : struct =>
         value ?? throw new ArgumentException($"'{field}' is required.");
 
@@ -208,7 +165,7 @@ public static class SeedReader
         _ => throw new ArgumentException($"unknown stockStatus '{text}'."),
     };
 
-    private sealed record SeedFile(List<SeedCategory>? Categories, List<SeedProduct>? Products, List<SeedList>? SavedLists);
+    private sealed record SeedFile(List<SeedCategory>? Categories, List<SeedProduct>? Products);
 
     private sealed record SeedCategory(string? Id, string? Name);
 
@@ -227,8 +184,4 @@ public static class SeedReader
         string? Status,
         List<string>? Tags,
         JsonElement Attributes);
-
-    private sealed record SeedList(string? Id, string? CustomerId, string? StoreId, string? Name, DateTimeOffset? CreatedUtc, List<SeedItem>? Items);
-
-    private sealed record SeedItem(string? Sku, int? Qty);
 }

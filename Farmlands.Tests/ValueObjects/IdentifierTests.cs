@@ -62,15 +62,13 @@ public class StoreIdTests
 public class CustomerIdTests
 {
     [Fact]
-    public void Create_accepts_valid_code() => Assert.Equal("CUST-1001", CustomerId.Create("CUST-1001").Value);
+    public void Create_accepts_positive() => Assert.Equal(1, CustomerId.Create(1).Value);
 
     [Theory]
-    [InlineData(null)]
-    [InlineData("CUST-100")]
-    [InlineData("CUS-1001")]
-    [InlineData("1001")]
-    public void Create_rejects_invalid_codes(string? value) =>
-        Assert.ThrowsAny<ArgumentException>(() => CustomerId.Create(value!));
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Create_rejects_non_positive(int value) =>
+        Assert.ThrowsAny<ArgumentException>(() => CustomerId.Create(value));
 }
 
 public class TagTests

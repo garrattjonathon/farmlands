@@ -12,7 +12,6 @@ public class SeedReaderRealFileTests
     {
         Assert.Equal(8, Catalog.Categories.Count);
         Assert.Equal(52, Catalog.Products.Count);
-        Assert.Equal(2, Catalog.SavedLists.Count);
     }
 
     [Fact]
@@ -39,21 +38,9 @@ public class SeedReaderRealFileTests
         Assert.Equal(StockStatus.Discontinued, old.StockStatus);
         Assert.Equal(Sku.Create("FEN-1001"), old.Attributes.ReplacedBy);
 
-        var nettingStatus = Catalog.Products.Single(p => p.Sku == Sku.Create("FEN-1042".Replace("1042", "1004")));
-        Assert.Equal(100m, nettingStatus.Attributes.LengthM);
-        Assert.Equal(90m, nettingStatus.Attributes.HeightCm);
-    }
-
-    [Fact]
-    public void Resolves_saved_list_skus_to_product_ids()
-    {
-        var list = Catalog.SavedLists.Single(l => l.CustomerId == CustomerId.Create("CUST-1001"));
-        var postId = Catalog.Products.Single(p => p.Sku == Sku.Create("FEN-1001")).Id;
-
-        Assert.Equal(4, list.Items.Count);
-        Assert.Equal(60, list.Items.Single(i => i.ProductId == postId).Quantity.Value);
-        Assert.Equal(StoreId.Create("STR-01"), list.StoreId);
-        Assert.Equal(new DateTimeOffset(2026, 11, 2, 21, 15, 0, TimeSpan.Zero), list.CreatedUtc);
+        var netting = Catalog.Products.Single(p => p.Sku == Sku.Create("FEN-1004"));
+        Assert.Equal(100m, netting.Attributes.LengthM);
+        Assert.Equal(90m, netting.Attributes.HeightCm);
     }
 }
 
@@ -61,14 +48,15 @@ public class SeedReaderValidationTests
 {
     private const string Product = """{"id":1,"sku":"FEN-1001","name":"Post","categoryId":"fencing","description":"d","unit":"each","priceNzd":14.9,"gstInclusive":true,"stockOnHand":820,"reorderLevel":200,"stockStatus":"in-stock","status":"active","tags":["fencing"],"attributes":{"lengthM":1.8}}""";
 
-    private static string Seed(string products = Product, string lists = "[]") =>
-        $$"""{"categories":[{"id":"fencing","name":"Fencing"}],"products":[{{products}}],"savedLists":{{lists}}}""";
+    // The saved lists in the file are deliberately left in: the reader must ignore them.
+    private static string Seed(string products = Product) =>
+        $$"""{"categories":[{"id":"fencing","name":"Fencing"}],"products":[{{products}}],"savedLists":[{"id":"not-a-guid","customerId":"CUST-1001"}]}""";
 
-    private static string One(string products = Product, string lists = "[]") =>
-        Assert.Throws<SeedValidationException>(() => SeedReader.Parse(Seed(products, lists))).Message;
+    private static string One(string products = Product) =>
+        Assert.Throws<SeedValidationException>(() => SeedReader.Parse(Seed(products))).Message;
 
     [Fact]
-    public void A_minimal_valid_seed_parses() => Assert.Single(SeedReader.Parse(Seed()).Products);
+    public void A_minimal_valid_seed_parses_and_ignores_saved_lists() => Assert.Single(SeedReader.Parse(Seed()).Products);
 
     [Fact]
     public void Malformed_json_is_reported() =>
@@ -105,14 +93,6 @@ public class SeedReaderValidationTests
     [Fact]
     public void Dangling_replacement_sku_is_reported() =>
         Assert.Contains("unknown SKU 'FEN-9999'", One(Product.Replace("\"lengthM\":1.8", "\"replacedBy\":\"FEN-9999\"")));
-
-    [Fact]
-    public void Saved_list_with_unknown_sku_is_reported() =>
-        Assert.Contains("unknown SKU 'FEN-2000'", One(lists: """[{"id":"a3f1c2e4-0001-4b7a-9c11-000000000001","customerId":"CUST-1001","storeId":"STR-01","name":"L","createdUtc":"2026-11-02T21:15:00Z","items":[{"sku":"FEN-2000","qty":1}]}]"""));
-
-    [Fact]
-    public void Saved_list_with_zero_quantity_is_reported() =>
-        Assert.Contains("quantity", One(lists: """[{"id":"a3f1c2e4-0001-4b7a-9c11-000000000001","customerId":"CUST-1001","storeId":"STR-01","name":"L","createdUtc":"2026-11-02T21:15:00Z","items":[{"sku":"FEN-1001","qty":0}]}]"""));
 
     [Fact]
     public void All_problems_are_reported_together()
