@@ -1,5 +1,6 @@
 using Farmlands.Domain.Customers;
 using Farmlands.Infrastructure.Persistence;
+using Farmlands.Infrastructure.Queries;
 using Farmlands.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,8 +9,12 @@ namespace Farmlands.Infrastructure;
 
 public static class DatabaseInitializer
 {
-    public static IServiceCollection AddFarmlandsInfrastructure(this IServiceCollection services, string connectionString) =>
+    public static IServiceCollection AddFarmlandsInfrastructure(this IServiceCollection services, string connectionString)
+    {
         services.AddDbContext<FarmlandsDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddScoped<IProductCatalogue, ProductCatalogue>();
+        return services;
+    }
 
     /// <summary>
     /// Creates the schema if needed, then loads the catalog and the default customer. Each part is

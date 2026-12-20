@@ -1,10 +1,60 @@
 ﻿@page
+@using Farmlands.Domain.ValueObjects
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Product catalogue";
+    var groups = Model.Items.GroupBy(item => item.Category).ToList();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Product catalogue</h1>
+<p class="summary">@Model.Items.Count products in @groups.Count categories</p>
+
+@if (Model.Items.Count == 0)
+{
+    <p class="empty">No products found.</p>
+}
+
+@foreach (var group in groups)
+{
+    <section class="category">
+        <h2>@group.Key <span class="count">@group.Count()</span></h2>
+        <div class="table-wrap">
+            <table class="products">
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Product</th>
+                        <th class="num">Price (NZD)</th>
+                        <th>Sold per</th>
+                        <th>Availability</th>
+                        <th>Tags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in group)
+                    {
+                        <tr class="@(item.Stock == StockStatus.Discontinued ? "discontinued" : null)">
+                            <td class="sku">@item.Sku</td>
+                            <td>
+                                <div class="name">@item.Name</div>
+                                <div class="description">@item.Description</div>
+                            </td>
+                            <td class="num">
+                                @IndexModel.FormatPrice(item.Price)
+                                <div class="gst">@(item.GstInclusive ? "incl. GST" : "excl. GST")</div>
+                            </td>
+                            <td>@item.Unit.ToString().ToLowerInvariant()</td>
+                            <td><span class="badge @IndexModel.StockCss(item.Stock)">@IndexModel.StockLabel(item.Stock)</span></td>
+                            <td>
+                                @foreach (var tag in item.Tags)
+                                {
+                                    <span class="tag">@tag</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
