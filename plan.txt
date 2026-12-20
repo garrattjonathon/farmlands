@@ -1,0 +1,13 @@
+Steps to execute:
+1. Create basic framework for a Web app
+2. Define basic DB and load data into it.
+3. Create basic product display web page.
+4. Define some keywords for searches. 
+5. Create basic interface that returns items that match keywords. 
+6. Add calculation steps that understand the keywords and calculate how many materials would be needed. 
+7. Provide 2 options for users to select from.
+8. Write tests! Can use tdd to work on calculations and options, part once basics are there. 
+
+To deliver:
+- Make sure it builds on personal laptop and upload to git repo.
+- Readme file for how to run. Can I make a quick script that builds, creates db, runs kestrel then launches Web app? 

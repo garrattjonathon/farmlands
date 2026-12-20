@@ -1,0 +1,1269 @@
+{
+  "_meta": {
+    "description": "Seed data for the Senior Full Stack Developer (AI Focus) take-home exercise. All products, prices, stock and customers are fictional.",
+    "version": "1.0",
+    "currency": "NZD",
+    "generatedUtc": "2026-12-16T03:45:00Z"
+  },
+  "categories": [
+    {
+      "id": "fencing",
+      "name": "Fencing"
+    },
+    {
+      "id": "animal-health",
+      "name": "Animal Health"
+    },
+    {
+      "id": "feed",
+      "name": "Feed and Nutrition"
+    },
+    {
+      "id": "fertiliser",
+      "name": "Fertiliser"
+    },
+    {
+      "id": "water",
+      "name": "Water and Irrigation"
+    },
+    {
+      "id": "tools",
+      "name": "Tools and Hardware"
+    },
+    {
+      "id": "clothing",
+      "name": "Clothing and Footwear"
+    },
+    {
+      "id": "pest",
+      "name": "Pest Control"
+    }
+  ],
+  "stores": [
+    {
+      "id": "STR-01",
+      "name": "Rolleston",
+      "region": "Canterbury"
+    },
+    {
+      "id": "STR-02",
+      "name": "Ashburton",
+      "region": "Canterbury"
+    },
+    {
+      "id": "STR-03",
+      "name": "Timaru",
+      "region": "Canterbury"
+    },
+    {
+      "id": "STR-04",
+      "name": "Gore",
+      "region": "Southland"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "FEN-1001",
+      "name": "Galvanised Fence Post 1.8m",
+      "categoryId": "fencing",
+      "description": "Treated timber post, 1.8m long, 100mm diameter. Suitable for permanent stock fencing.",
+      "unit": "each",
+      "priceNzd": 14.9,
+      "gstInclusive": true,
+      "stockOnHand": 820,
+      "reorderLevel": 200,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "posts",
+        "sheep",
+        "cattle"
+      ],
+      "attributes": {
+        "lengthM": 1.8,
+        "diameterMm": 100
+      }
+    },
+    {
+      "id": 2,
+      "sku": "FEN-1002",
+      "name": "Strainer Post 2.4m",
+      "categoryId": "fencing",
+      "description": "Heavy strainer post for fence ends, corners and gateways.",
+      "unit": "each",
+      "priceNzd": 48.5,
+      "gstInclusive": true,
+      "stockOnHand": 96,
+      "reorderLevel": 40,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "posts",
+        "strainer"
+      ],
+      "attributes": {
+        "lengthM": 2.4,
+        "diameterMm": 200
+      }
+    },
+    {
+      "id": 3,
+      "sku": "FEN-1003",
+      "name": "Steel Waratah Standard 1.65m",
+      "categoryId": "fencing",
+      "description": "Steel Y-post for intermediate fence support between timber posts.",
+      "unit": "each",
+      "priceNzd": 7.8,
+      "gstInclusive": true,
+      "stockOnHand": 1450,
+      "reorderLevel": 300,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "standards",
+        "sheep"
+      ],
+      "attributes": {
+        "lengthM": 1.65
+      }
+    },
+    {
+      "id": 4,
+      "sku": "FEN-1004",
+      "name": "Sheep Netting 7/90/30 100m",
+      "categoryId": "fencing",
+      "description": "Galvanised woven netting, 7 line wires, 90cm high, 30cm stay spacing.",
+      "unit": "roll",
+      "priceNzd": 289.0,
+      "gstInclusive": true,
+      "stockOnHand": 34,
+      "reorderLevel": 20,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "netting",
+        "sheep"
+      ],
+      "attributes": {
+        "lengthM": 100,
+        "heightCm": 90
+      }
+    },
+    {
+      "id": 5,
+      "sku": "FEN-1005",
+      "name": "Hi-Tensile Plain Wire 2.5mm 25kg",
+      "categoryId": "fencing",
+      "description": "High-tensile galvanised plain wire, about 650m per coil.",
+      "unit": "coil",
+      "priceNzd": 165.0,
+      "gstInclusive": true,
+      "stockOnHand": 58,
+      "reorderLevel": 25,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "wire",
+        "sheep",
+        "cattle"
+      ],
+      "attributes": {
+        "gaugeMm": 2.5,
+        "weightKg": 25,
+        "approxLengthM": 650
+      }
+    },
+    {
+      "id": 6,
+      "sku": "FEN-1006",
+      "name": "Barbed Wire 2.5mm 400m",
+      "categoryId": "fencing",
+      "description": "Double-strand galvanised barbed wire for cattle boundaries.",
+      "unit": "coil",
+      "priceNzd": 149.0,
+      "gstInclusive": true,
+      "stockOnHand": 0,
+      "reorderLevel": 15,
+      "stockStatus": "out-of-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "wire",
+        "barbed",
+        "cattle"
+      ],
+      "attributes": {
+        "gaugeMm": 2.5,
+        "lengthM": 400
+      }
+    },
+    {
+      "id": 7,
+      "sku": "FEN-1007",
+      "name": "Fencing Staples 40mm 5kg",
+      "categoryId": "fencing",
+      "description": "Barbed galvanised staples for fixing wire to timber posts.",
+      "unit": "box",
+      "priceNzd": 42.0,
+      "gstInclusive": true,
+      "stockOnHand": 210,
+      "reorderLevel": 50,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "staples"
+      ],
+      "attributes": {
+        "lengthMm": 40,
+        "weightKg": 5
+      }
+    },
+    {
+      "id": 8,
+      "sku": "FEN-1008",
+      "name": "In-line Wire Strainer",
+      "categoryId": "fencing",
+      "description": "Ratchet-style strainer for tensioning plain and electric wire.",
+      "unit": "each",
+      "priceNzd": 6.4,
+      "gstInclusive": true,
+      "stockOnHand": 8,
+      "reorderLevel": 40,
+      "stockStatus": "low-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "strainer",
+        "tensioner"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 9,
+      "sku": "FEN-1009",
+      "name": "Electric Fence Energiser 6J Mains",
+      "categoryId": "fencing",
+      "description": "Mains-powered energiser, 6 joule output, powers up to 60km of fence.",
+      "unit": "each",
+      "priceNzd": 699.0,
+      "gstInclusive": true,
+      "stockOnHand": 12,
+      "reorderLevel": 5,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "electric",
+        "energiser"
+      ],
+      "attributes": {
+        "outputJ": 6,
+        "maxFenceKm": 60
+      }
+    },
+    {
+      "id": 10,
+      "sku": "FEN-1010",
+      "name": "Electric Fence Energiser 1J Solar",
+      "categoryId": "fencing",
+      "description": "Solar energiser for remote paddocks and temporary breaks, 1 joule output.",
+      "unit": "each",
+      "priceNzd": 459.0,
+      "gstInclusive": true,
+      "stockOnHand": 3,
+      "reorderLevel": 5,
+      "stockStatus": "low-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "electric",
+        "energiser",
+        "solar"
+      ],
+      "attributes": {
+        "outputJ": 1,
+        "maxFenceKm": 8
+      }
+    },
+    {
+      "id": 11,
+      "sku": "FEN-1011",
+      "name": "Polywire 6-Strand 400m",
+      "categoryId": "fencing",
+      "description": "Conductive polywire for temporary strip grazing.",
+      "unit": "roll",
+      "priceNzd": 54.9,
+      "gstInclusive": true,
+      "stockOnHand": 140,
+      "reorderLevel": 30,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "electric",
+        "temporary"
+      ],
+      "attributes": {
+        "lengthM": 400
+      }
+    },
+    {
+      "id": 12,
+      "sku": "FEN-1012",
+      "name": "Pigtail Tread-in Standard (Pack of 10)",
+      "categoryId": "fencing",
+      "description": "Insulated pigtail posts for temporary electric fencing.",
+      "unit": "pack",
+      "priceNzd": 39.9,
+      "gstInclusive": true,
+      "stockOnHand": 260,
+      "reorderLevel": 50,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "electric",
+        "temporary"
+      ],
+      "attributes": {
+        "packSize": 10
+      }
+    },
+    {
+      "id": 13,
+      "sku": "FEN-1013",
+      "name": "Insulator Pin-Lock (Pack of 50)",
+      "categoryId": "fencing",
+      "description": "Screw-on insulators for timber posts.",
+      "unit": "pack",
+      "priceNzd": 24.5,
+      "gstInclusive": true,
+      "stockOnHand": 175,
+      "reorderLevel": 40,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "electric",
+        "insulator"
+      ],
+      "attributes": {
+        "packSize": 50
+      }
+    },
+    {
+      "id": 14,
+      "sku": "FEN-1014",
+      "name": "Farm Gate Galvanised 3.6m",
+      "categoryId": "fencing",
+      "description": "Heavy-duty galvanised steel farm gate, 3.6m wide.",
+      "unit": "each",
+      "priceNzd": 329.0,
+      "gstInclusive": true,
+      "stockOnHand": 18,
+      "reorderLevel": 6,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "gates"
+      ],
+      "attributes": {
+        "widthM": 3.6
+      }
+    },
+    {
+      "id": 15,
+      "sku": "FEN-1015",
+      "name": "Gate Hinge Set",
+      "categoryId": "fencing",
+      "description": "Bolt-through hinge set to hang a single farm gate.",
+      "unit": "set",
+      "priceNzd": 36.0,
+      "gstInclusive": true,
+      "stockOnHand": 44,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "gates",
+        "hardware"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 16,
+      "sku": "FEN-1016",
+      "name": "Fence Post 1.8m (Discontinued)",
+      "categoryId": "fencing",
+      "description": "Old-stock post line replaced by FEN-1001. Not available to order.",
+      "unit": "each",
+      "priceNzd": 12.5,
+      "gstInclusive": true,
+      "stockOnHand": 0,
+      "reorderLevel": 0,
+      "stockStatus": "discontinued",
+      "status": "discontinued",
+      "tags": [
+        "fencing",
+        "posts"
+      ],
+      "attributes": {
+        "lengthM": 1.8,
+        "replacedBy": "FEN-1001"
+      }
+    },
+    {
+      "id": 17,
+      "sku": "AH-2001",
+      "name": "Combination Drench Sheep 5L",
+      "categoryId": "animal-health",
+      "description": "Oral combination drench for sheep. Follow label directions and withholding periods.",
+      "unit": "each",
+      "priceNzd": 215.0,
+      "gstInclusive": true,
+      "stockOnHand": 40,
+      "reorderLevel": 15,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "sheep",
+        "drench",
+        "parasites"
+      ],
+      "attributes": {
+        "volumeL": 5,
+        "species": [
+          "sheep"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "sku": "AH-2002",
+      "name": "Pour-on Drench Cattle 2.5L",
+      "categoryId": "animal-health",
+      "description": "Pour-on parasite treatment for cattle. Follow label directions.",
+      "unit": "each",
+      "priceNzd": 289.0,
+      "gstInclusive": true,
+      "stockOnHand": 22,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "cattle",
+        "drench",
+        "parasites"
+      ],
+      "attributes": {
+        "volumeL": 2.5,
+        "species": [
+          "cattle"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "sku": "AH-2003",
+      "name": "Clostridial 5-in-1 Vaccine 500mL",
+      "categoryId": "animal-health",
+      "description": "Vaccine for clostridial diseases. Store refrigerated between 2C and 8C.",
+      "unit": "each",
+      "priceNzd": 98.0,
+      "gstInclusive": true,
+      "stockOnHand": 6,
+      "reorderLevel": 10,
+      "stockStatus": "low-stock",
+      "status": "active",
+      "tags": [
+        "sheep",
+        "cattle",
+        "vaccine"
+      ],
+      "attributes": {
+        "volumeMl": 500,
+        "requiresColdChain": true
+      }
+    },
+    {
+      "id": 20,
+      "sku": "AH-2004",
+      "name": "Drench Gun 30mL",
+      "categoryId": "animal-health",
+      "description": "Adjustable-dose drench gun.",
+      "unit": "each",
+      "priceNzd": 72.0,
+      "gstInclusive": true,
+      "stockOnHand": 31,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "drench",
+        "equipment"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 21,
+      "sku": "AH-2005",
+      "name": "Teat Spray Concentrate 20L",
+      "categoryId": "animal-health",
+      "description": "Concentrated teat spray for dairy herd hygiene.",
+      "unit": "each",
+      "priceNzd": 145.0,
+      "gstInclusive": true,
+      "stockOnHand": 27,
+      "reorderLevel": 8,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "dairy",
+        "teat",
+        "hygiene"
+      ],
+      "attributes": {
+        "volumeL": 20,
+        "species": [
+          "cattle"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "sku": "AH-2006",
+      "name": "Livestock Marker Spray Blue 500mL",
+      "categoryId": "animal-health",
+      "description": "Aerosol stock marker, blue.",
+      "unit": "each",
+      "priceNzd": 13.5,
+      "gstInclusive": true,
+      "stockOnHand": 300,
+      "reorderLevel": 60,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "marking",
+        "sheep",
+        "cattle"
+      ],
+      "attributes": {
+        "volumeMl": 500,
+        "colour": "Blue"
+      }
+    },
+    {
+      "id": 23,
+      "sku": "AH-2007",
+      "name": "Electronic Ear Tags Cattle (Pack of 20)",
+      "categoryId": "animal-health",
+      "description": "Pre-printed electronic ear tags for cattle traceability.",
+      "unit": "pack",
+      "priceNzd": 58.0,
+      "gstInclusive": true,
+      "stockOnHand": 0,
+      "reorderLevel": 20,
+      "stockStatus": "out-of-stock",
+      "status": "active",
+      "tags": [
+        "cattle",
+        "tags",
+        "identification"
+      ],
+      "attributes": {
+        "packSize": 20
+      }
+    },
+    {
+      "id": 24,
+      "sku": "FD-3001",
+      "name": "Calf Meal 20% Protein 25kg",
+      "categoryId": "feed",
+      "description": "Pelleted calf starter meal.",
+      "unit": "bag",
+      "priceNzd": 36.9,
+      "gstInclusive": true,
+      "stockOnHand": 180,
+      "reorderLevel": 50,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "calves",
+        "feed"
+      ],
+      "attributes": {
+        "weightKg": 25,
+        "proteinPct": 20
+      }
+    },
+    {
+      "id": 25,
+      "sku": "FD-3002",
+      "name": "Sheep Nuts 25kg",
+      "categoryId": "feed",
+      "description": "Supplementary pellets for ewes and lambs.",
+      "unit": "bag",
+      "priceNzd": 28.5,
+      "gstInclusive": true,
+      "stockOnHand": 95,
+      "reorderLevel": 40,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "sheep",
+        "feed"
+      ],
+      "attributes": {
+        "weightKg": 25
+      }
+    },
+    {
+      "id": 26,
+      "sku": "FD-3003",
+      "name": "Molasses Lick Block 22.5kg",
+      "categoryId": "feed",
+      "description": "Molasses-based mineral lick block.",
+      "unit": "each",
+      "priceNzd": 44.0,
+      "gstInclusive": true,
+      "stockOnHand": 64,
+      "reorderLevel": 20,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "cattle",
+        "sheep",
+        "supplement"
+      ],
+      "attributes": {
+        "weightKg": 22.5
+      }
+    },
+    {
+      "id": 27,
+      "sku": "FD-3004",
+      "name": "Lucerne Hay Bale (Small)",
+      "categoryId": "feed",
+      "description": "Small square lucerne bale, about 20kg.",
+      "unit": "bale",
+      "priceNzd": 19.0,
+      "gstInclusive": true,
+      "stockOnHand": 0,
+      "reorderLevel": 30,
+      "stockStatus": "out-of-stock",
+      "status": "active",
+      "tags": [
+        "feed",
+        "hay"
+      ],
+      "attributes": {
+        "approxWeightKg": 20
+      }
+    },
+    {
+      "id": 28,
+      "sku": "FD-3005",
+      "name": "Magnesium Oxide 25kg",
+      "categoryId": "feed",
+      "description": "Dusting-grade magnesium oxide for dairy cows.",
+      "unit": "bag",
+      "priceNzd": 39.5,
+      "gstInclusive": true,
+      "stockOnHand": 120,
+      "reorderLevel": 30,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "dairy",
+        "supplement",
+        "minerals"
+      ],
+      "attributes": {
+        "weightKg": 25
+      }
+    },
+    {
+      "id": 29,
+      "sku": "FD-3006",
+      "name": "Dog Biscuits Working Dog 20kg",
+      "categoryId": "feed",
+      "description": "Complete feed for working farm dogs.",
+      "unit": "bag",
+      "priceNzd": 54.0,
+      "gstInclusive": true,
+      "stockOnHand": 88,
+      "reorderLevel": 25,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "dogs",
+        "feed"
+      ],
+      "attributes": {
+        "weightKg": 20
+      }
+    },
+    {
+      "id": 30,
+      "sku": "FT-4001",
+      "name": "Superphosphate 25kg",
+      "categoryId": "fertiliser",
+      "description": "Single superphosphate for pasture maintenance.",
+      "unit": "bag",
+      "priceNzd": 29.9,
+      "gstInclusive": true,
+      "stockOnHand": 240,
+      "reorderLevel": 60,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fertiliser",
+        "phosphate",
+        "pasture"
+      ],
+      "attributes": {
+        "weightKg": 25
+      }
+    },
+    {
+      "id": 31,
+      "sku": "FT-4002",
+      "name": "Urea 46% N 25kg",
+      "categoryId": "fertiliser",
+      "description": "Granular urea for nitrogen boosts.",
+      "unit": "bag",
+      "priceNzd": 41.5,
+      "gstInclusive": true,
+      "stockOnHand": 9,
+      "reorderLevel": 50,
+      "stockStatus": "low-stock",
+      "status": "active",
+      "tags": [
+        "fertiliser",
+        "nitrogen",
+        "pasture"
+      ],
+      "attributes": {
+        "weightKg": 25,
+        "nitrogenPct": 46
+      }
+    },
+    {
+      "id": 32,
+      "sku": "FT-4003",
+      "name": "Garden Lime 25kg",
+      "categoryId": "fertiliser",
+      "description": "Ground limestone to raise soil pH.",
+      "unit": "bag",
+      "priceNzd": 14.0,
+      "gstInclusive": true,
+      "stockOnHand": 310,
+      "reorderLevel": 80,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fertiliser",
+        "lime",
+        "soil"
+      ],
+      "attributes": {
+        "weightKg": 25
+      }
+    },
+    {
+      "id": 33,
+      "sku": "FT-4004",
+      "name": "Potash 25kg",
+      "categoryId": "fertiliser",
+      "description": "Muriate of potash for potassium-deficient soils.",
+      "unit": "bag",
+      "priceNzd": 46.0,
+      "gstInclusive": true,
+      "stockOnHand": 55,
+      "reorderLevel": 20,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fertiliser",
+        "potassium"
+      ],
+      "attributes": {
+        "weightKg": 25
+      }
+    },
+    {
+      "id": 34,
+      "sku": "WT-5001",
+      "name": "Water Trough Concrete 1,000L",
+      "categoryId": "water",
+      "description": "Concrete stock water trough, 1,000L.",
+      "unit": "each",
+      "priceNzd": 489.0,
+      "gstInclusive": true,
+      "stockOnHand": 7,
+      "reorderLevel": 3,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "water",
+        "trough",
+        "cattle",
+        "sheep"
+      ],
+      "attributes": {
+        "capacityL": 1000
+      }
+    },
+    {
+      "id": 35,
+      "sku": "WT-5002",
+      "name": "Water Trough Plastic 400L",
+      "categoryId": "water",
+      "description": "Lightweight plastic trough, 400L, easy to move between paddocks.",
+      "unit": "each",
+      "priceNzd": 259.0,
+      "gstInclusive": true,
+      "stockOnHand": 15,
+      "reorderLevel": 5,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "water",
+        "trough",
+        "sheep"
+      ],
+      "attributes": {
+        "capacityL": 400
+      }
+    },
+    {
+      "id": 36,
+      "sku": "WT-5003",
+      "name": "Ballcock Valve High Flow 20mm",
+      "categoryId": "water",
+      "description": "High-flow float valve for stock troughs.",
+      "unit": "each",
+      "priceNzd": 38.0,
+      "gstInclusive": true,
+      "stockOnHand": 64,
+      "reorderLevel": 20,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "water",
+        "valve",
+        "trough"
+      ],
+      "attributes": {
+        "sizeMm": 20
+      }
+    },
+    {
+      "id": 37,
+      "sku": "WT-5004",
+      "name": "Alkathene Pipe 25mm 100m",
+      "categoryId": "water",
+      "description": "Rural-grade polyethylene pipe.",
+      "unit": "roll",
+      "priceNzd": 179.0,
+      "gstInclusive": true,
+      "stockOnHand": 21,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "water",
+        "pipe"
+      ],
+      "attributes": {
+        "sizeMm": 25,
+        "lengthM": 100
+      }
+    },
+    {
+      "id": 38,
+      "sku": "WT-5005",
+      "name": "Water Tank 25,000L",
+      "categoryId": "water",
+      "description": "Rotomoulded water storage tank, 25,000L. Delivery quoted separately.",
+      "unit": "each",
+      "priceNzd": 3450.0,
+      "gstInclusive": true,
+      "stockOnHand": 2,
+      "reorderLevel": 1,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "water",
+        "tank"
+      ],
+      "attributes": {
+        "capacityL": 25000,
+        "freightQuoted": true
+      }
+    },
+    {
+      "id": 39,
+      "sku": "TL-6001",
+      "name": "Post Rammer Manual",
+      "categoryId": "tools",
+      "description": "Heavy steel driver for waratahs and small posts.",
+      "unit": "each",
+      "priceNzd": 129.0,
+      "gstInclusive": true,
+      "stockOnHand": 14,
+      "reorderLevel": 5,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "tools"
+      ],
+      "attributes": {
+        "weightKg": 16
+      }
+    },
+    {
+      "id": 40,
+      "sku": "TL-6002",
+      "name": "Wire Strainer Chain Type",
+      "categoryId": "tools",
+      "description": "Chain-type wire strainer for tensioning fence wire.",
+      "unit": "each",
+      "priceNzd": 115.0,
+      "gstInclusive": true,
+      "stockOnHand": 11,
+      "reorderLevel": 4,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "tools",
+        "strainer"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 41,
+      "sku": "TL-6003",
+      "name": "Fencing Pliers",
+      "categoryId": "tools",
+      "description": "Multi-purpose fencing pliers with wire cutters.",
+      "unit": "each",
+      "priceNzd": 48.0,
+      "gstInclusive": true,
+      "stockOnHand": 36,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "tools"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 42,
+      "sku": "TL-6004",
+      "name": "Post Hole Borer 300mm Auger",
+      "categoryId": "tools",
+      "description": "Tractor-mounted 300mm auger for post holes. Three-point linkage required.",
+      "unit": "each",
+      "priceNzd": 1890.0,
+      "gstInclusive": true,
+      "stockOnHand": 1,
+      "reorderLevel": 1,
+      "stockStatus": "low-stock",
+      "status": "active",
+      "tags": [
+        "fencing",
+        "tools",
+        "auger"
+      ],
+      "attributes": {
+        "diameterMm": 300
+      }
+    },
+    {
+      "id": 43,
+      "sku": "TL-6005",
+      "name": "Wheelbarrow 100L",
+      "categoryId": "tools",
+      "description": "Heavy-duty steel tray wheelbarrow.",
+      "unit": "each",
+      "priceNzd": 169.0,
+      "gstInclusive": true,
+      "stockOnHand": 19,
+      "reorderLevel": 5,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "tools",
+        "general"
+      ],
+      "attributes": {
+        "capacityL": 100
+      }
+    },
+    {
+      "id": 44,
+      "sku": "TL-6006",
+      "name": "Chainsaw Chain 18\" (.325\")",
+      "categoryId": "tools",
+      "description": "Replacement chain, 18 inch bar, .325 pitch.",
+      "unit": "each",
+      "priceNzd": 45.0,
+      "gstInclusive": true,
+      "stockOnHand": 23,
+      "reorderLevel": 8,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "tools",
+        "chainsaw"
+      ],
+      "attributes": {
+        "barInches": 18
+      }
+    },
+    {
+      "id": 45,
+      "sku": "CL-7001",
+      "name": "Gumboots Size 10",
+      "categoryId": "clothing",
+      "description": "Waterproof rubber gumboots, size 10.",
+      "unit": "pair",
+      "priceNzd": 79.0,
+      "gstInclusive": true,
+      "stockOnHand": 24,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "clothing",
+        "footwear"
+      ],
+      "attributes": {
+        "size": "10"
+      }
+    },
+    {
+      "id": 46,
+      "sku": "CL-7002",
+      "name": "Gumboots Size 9",
+      "categoryId": "clothing",
+      "description": "Waterproof rubber gumboots, size 9.",
+      "unit": "pair",
+      "priceNzd": 79.0,
+      "gstInclusive": true,
+      "stockOnHand": 0,
+      "reorderLevel": 10,
+      "stockStatus": "out-of-stock",
+      "status": "active",
+      "tags": [
+        "clothing",
+        "footwear"
+      ],
+      "attributes": {
+        "size": "9"
+      }
+    },
+    {
+      "id": 47,
+      "sku": "CL-7003",
+      "name": "Hooded Wool Bush Shirt M",
+      "categoryId": "clothing",
+      "description": "Hooded wool bush shirt, size M.",
+      "unit": "each",
+      "priceNzd": 189.0,
+      "gstInclusive": true,
+      "stockOnHand": 13,
+      "reorderLevel": 5,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "clothing",
+        "wool"
+      ],
+      "attributes": {
+        "size": "M"
+      }
+    },
+    {
+      "id": 48,
+      "sku": "CL-7004",
+      "name": "Leather Work Gloves L",
+      "categoryId": "clothing",
+      "description": "Leather gloves for fencing and general farm work.",
+      "unit": "pair",
+      "priceNzd": 22.0,
+      "gstInclusive": true,
+      "stockOnHand": 96,
+      "reorderLevel": 20,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "clothing",
+        "gloves",
+        "fencing"
+      ],
+      "attributes": {
+        "size": "L"
+      }
+    },
+    {
+      "id": 49,
+      "sku": "CL-7005",
+      "name": "Hi-Vis Vest",
+      "categoryId": "clothing",
+      "description": "High-visibility safety vest.",
+      "unit": "each",
+      "priceNzd": 15.0,
+      "gstInclusive": true,
+      "stockOnHand": 140,
+      "reorderLevel": 30,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "clothing",
+        "safety"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 50,
+      "sku": "PC-8001",
+      "name": "Rabbit Bait Pellets 5kg",
+      "categoryId": "pest",
+      "description": "Bait pellets for rabbit control. Follow label and local regulations.",
+      "unit": "bucket",
+      "priceNzd": 68.0,
+      "gstInclusive": true,
+      "stockOnHand": 30,
+      "reorderLevel": 10,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "pest",
+        "rabbits"
+      ],
+      "attributes": {
+        "weightKg": 5
+      }
+    },
+    {
+      "id": 51,
+      "sku": "PC-8002",
+      "name": "Possum Trap Kill Type",
+      "categoryId": "pest",
+      "description": "Humane kill trap for possums.",
+      "unit": "each",
+      "priceNzd": 89.0,
+      "gstInclusive": true,
+      "stockOnHand": 17,
+      "reorderLevel": 5,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "pest",
+        "possums",
+        "traps"
+      ],
+      "attributes": {}
+    },
+    {
+      "id": 52,
+      "sku": "PC-8003",
+      "name": "Rat & Mouse Bait Station",
+      "categoryId": "pest",
+      "description": "Lockable bait station for sheds and feed stores.",
+      "unit": "each",
+      "priceNzd": 26.0,
+      "gstInclusive": true,
+      "stockOnHand": 52,
+      "reorderLevel": 15,
+      "stockStatus": "in-stock",
+      "status": "active",
+      "tags": [
+        "pest",
+        "rodents"
+      ],
+      "attributes": {}
+    }
+  ],
+  "savedLists": [
+    {
+      "id": "a3f1c2e4-0001-4b7a-9c11-000000000001",
+      "customerId": "CUST-1001",
+      "storeId": "STR-01",
+      "name": "Back paddock fence",
+      "createdUtc": "2026-11-02T21:15:00Z",
+      "items": [
+        {
+          "sku": "FEN-1001",
+          "qty": 60
+        },
+        {
+          "sku": "FEN-1003",
+          "qty": 120
+        },
+        {
+          "sku": "FEN-1004",
+          "qty": 3
+        },
+        {
+          "sku": "FEN-1007",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "a3f1c2e4-0002-4b7a-9c11-000000000002",
+      "customerId": "CUST-1002",
+      "storeId": "STR-02",
+      "name": "Calf rearing",
+      "createdUtc": "2026-11-10T02:40:00Z",
+      "items": [
+        {
+          "sku": "FD-3001",
+          "qty": 10
+        },
+        {
+          "sku": "AH-2003",
+          "qty": 1
+        }
+      ]
+    }
+  ],
+  "sampleMessages": [
+    {
+      "messageId": "msg-0001",
+      "type": "ListSaved",
+      "listId": "a3f1c2e4-0001-4b7a-9c11-000000000001",
+      "occurredUtc": "2026-11-02T21:15:01Z"
+    },
+    {
+      "messageId": "msg-0001",
+      "type": "ListSaved",
+      "listId": "a3f1c2e4-0001-4b7a-9c11-000000000001",
+      "occurredUtc": "2026-11-02T21:15:01Z",
+      "_note": "Duplicate delivery: the consumer must not create a second record."
+    },
+    {
+      "messageId": "msg-0002",
+      "type": "ListSaved",
+      "listId": "a3f1c2e4-9999-4b7a-9c11-000000000999",
+      "occurredUtc": "2026-11-11T03:00:00Z",
+      "_note": "Refers to a list that does not exist: should be dead-lettered, not retried forever."
+    }
+  ]
+}

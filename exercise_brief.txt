@@ -1,0 +1,34 @@
+Take-home exercise: Product Assistant
+
+Time: 3 to 4 hours (please stop when you reach the time limit)
+
+The scenario
+
+Build a small feature for a rural supplies store.
+
+A customer searches a product catalogue.
+They can also ask a question in plain language, such as "What do I need to fence 2ha for sheep?", and get back a suggested list of products from the catalogue.
+The customer can save the list. Saving it raises an event, which a separate process picks up and handles. That process must be idempotent, so the same event received twice must not be processed twice.
+The product data is in the attached file, product-assistant-seed.zip.
+
+Guidelines:
+Use the languages and frameworks you're most confident with. Our stack is TypeScript, React, C# and Azure, but we'd rather see you at your best.
+Unfinished is fine. We'd rather see a small, well-built slice than a full feature that's rushed.
+You're welcome to use AI coding tools. Please tell us how you used them and where they helped or got things wrong.
+You don't need a real AI model. A stub or mock is fine, as long as it's clear how a real one would plug in.
+
+What we're looking for:
+We're most interested in how you approach the problem, not how much you build. In particular:
+Clear, readable code with a sensible structure
+Tests that give confidence the feature works
+How you handle errors and edge cases, including when the AI suggests something it shouldn't
+How you make the event handling reliable
+Sensible decisions about scope, given the time limit
+
+What to send us:
+A link to a Git repository, or a zipped copy of one
+A README that covers:
+How to run the app and the tests
+The key decisions and trade-offs you made
+What you'd do next with more time
+How you used AI tools, if you did
