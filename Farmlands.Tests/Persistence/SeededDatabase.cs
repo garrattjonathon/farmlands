@@ -17,7 +17,7 @@ public sealed class SeededDatabase : IAsyncLifetime
         }
 
         await using var db = LocalDb.CreateContext(Name);
-        await DatabaseInitializer.InitializeAsync(db, Path.Combine(AppContext.BaseDirectory, "product-assistant-seed.json"));
+        await DatabaseInitializer.InitializeAsync(db);
     }
 
     public async Task DisposeAsync()

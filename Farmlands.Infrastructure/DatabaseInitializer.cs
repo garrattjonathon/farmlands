@@ -1,7 +1,6 @@
 using Farmlands.Domain.Customers;
 using Farmlands.Infrastructure.Persistence;
 using Farmlands.Infrastructure.Queries;
-using Farmlands.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -9,6 +8,8 @@ namespace Farmlands.Infrastructure;
 
 public static class DatabaseInitializer
 {
+    private const string SeedScriptResource = "SeedData.sql";
+
     public static IServiceCollection AddFarmlandsInfrastructure(this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<FarmlandsDbContext>(options => options.UseSqlServer(connectionString));
@@ -17,25 +18,41 @@ public static class DatabaseInitializer
     }
 
     /// <summary>
-    /// Creates the schema if needed, then loads the catalog and the default customer. Each part is
-    /// skipped when it is already there, so this is safe to call on every start. Saved lists are never seeded.
+    /// Creates the schema if needed, then loads the default customer and runs SeedData.sql. Each part
+    /// skips itself when its data is already there, so this is safe to call on every start.
+    /// Saved lists are never seeded.
     /// </summary>
-    public static async Task InitializeAsync(FarmlandsDbContext db, string seedPath, CancellationToken cancellationToken = default)
+    public static async Task InitializeAsync(FarmlandsDbContext db, CancellationToken cancellationToken = default)
     {
         await db.Database.EnsureCreatedAsync(cancellationToken);
 
         if (!await db.Customers.AnyAsync(c => c.Id == Customer.DefaultId, cancellationToken))
         {
             db.Customers.Add(Customer.CreateDefault());
+            await db.SaveChangesAsync(cancellationToken);
         }
 
-        if (!await db.Products.AnyAsync(cancellationToken))
+        await RunSeedScriptAsync(db, cancellationToken);
+    }
+
+    private static async Task RunSeedScriptAsync(FarmlandsDbContext db, CancellationToken cancellationToken)
+    {
+        await using var stream = typeof(DatabaseInitializer).Assembly.GetManifestResourceStream(SeedScriptResource)
+            ?? throw new InvalidOperationException($"The embedded resource '{SeedScriptResource}' is missing.");
+        using var reader = new StreamReader(stream);
+        var script = await reader.ReadToEndAsync(cancellationToken);
+
+        // ExecuteSqlRaw would read the braces in the JSON attributes as format placeholders, so use the connection directly.
+        await db.Database.OpenConnectionAsync(cancellationToken);
+        try
         {
-            var catalog = SeedReader.ReadFile(seedPath);
-            db.Categories.AddRange(catalog.Categories);
-            db.Products.AddRange(catalog.Products);
+            await using var command = db.Database.GetDbConnection().CreateCommand();
+            command.CommandText = script;
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
-
-        await db.SaveChangesAsync(cancellationToken);
+        finally
+        {
+            await db.Database.CloseConnectionAsync();
+        }
     }
 }

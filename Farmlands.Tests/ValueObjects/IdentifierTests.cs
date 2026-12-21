@@ -45,20 +45,6 @@ public class CategoryIdTests
         Assert.ThrowsAny<ArgumentException>(() => CategoryId.Create(value!));
 }
 
-public class StoreIdTests
-{
-    [Fact]
-    public void Create_accepts_and_upper_cases() => Assert.Equal("STR-01", StoreId.Create("str-01").Value);
-
-    [Theory]
-    [InlineData(null)]
-    [InlineData("STR-1")]
-    [InlineData("STR-001")]
-    [InlineData("STORE-01")]
-    public void Create_rejects_invalid_codes(string? value) =>
-        Assert.ThrowsAny<ArgumentException>(() => StoreId.Create(value!));
-}
-
 public class CustomerIdTests
 {
     [Fact]

@@ -48,6 +48,17 @@ public class ProductCatalogueTests(SeededDatabase database) : IClassFixture<Seed
     }
 
     [LocalDbFact]
+    public async Task Stock_status_counts_match_the_source_data()
+    {
+        var counts = (await List()).GroupBy(i => i.Stock).ToDictionary(g => g.Key, g => g.Count());
+
+        Assert.Equal(42, counts[StockStatus.InStock]);
+        Assert.Equal(5, counts[StockStatus.LowStock]);
+        Assert.Equal(4, counts[StockStatus.OutOfStock]);
+        Assert.Equal(1, counts[StockStatus.Discontinued]);
+    }
+
+    [LocalDbFact]
     public async Task Reports_each_stock_status()
     {
         var items = await List();

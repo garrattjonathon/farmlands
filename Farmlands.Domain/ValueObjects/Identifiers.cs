@@ -36,23 +36,6 @@ public sealed record CategoryId
     public override string ToString() => Value;
 }
 
-public sealed record StoreId
-{
-    private static readonly Regex Pattern = new(@"^STR-[0-9]{2}\z", RegexOptions.CultureInvariant);
-
-    private StoreId(string value) => Value = value;
-
-    public string Value { get; }
-
-    public static StoreId Create(string? value)
-    {
-        var normalised = Guard.NotBlank(value, nameof(value)).ToUpperInvariant();
-        return new StoreId(Guard.Matches(normalised, Pattern, "a code like STR-01", nameof(value)));
-    }
-
-    public override string ToString() => Value;
-}
-
 public sealed record CustomerId
 {
     private CustomerId(int value) => Value = value;

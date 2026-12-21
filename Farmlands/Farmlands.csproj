@@ -11,8 +11,5 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Content Include="..\product-assistant-seed.json" Link="product-assistant-seed.json" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
 
 </Project>

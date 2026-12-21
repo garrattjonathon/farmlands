@@ -18,8 +18,6 @@ public sealed class SavedList
 
     public CustomerId CustomerId { get; private set; } = null!;
 
-    public StoreId StoreId { get; private set; } = null!;
-
     public string Name { get; private set; } = null!;
 
     public DateTimeOffset CreatedUtc { get; private set; }
@@ -29,7 +27,6 @@ public sealed class SavedList
     public static SavedList Create(
         ListId id,
         CustomerId customerId,
-        StoreId storeId,
         string name,
         DateTimeOffset createdUtc,
         IEnumerable<SavedListItem> items)
@@ -60,7 +57,6 @@ public sealed class SavedList
         {
             Id = id,
             CustomerId = customerId,
-            StoreId = storeId,
             Name = trimmedName,
             CreatedUtc = createdUtc,
         };

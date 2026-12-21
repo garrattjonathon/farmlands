@@ -18,10 +18,6 @@ internal sealed class SavedListConfiguration : IEntityTypeConfiguration<SavedLis
         builder.Property(l => l.CustomerId).HasColumnName("customer_id").HasConversion(ValueConverters.CustomerId).IsRequired();
         builder.HasOne<Customer>().WithMany().HasForeignKey(l => l.CustomerId).OnDelete(DeleteBehavior.Restrict);
 
-        // Stores are out of scope, so this stays a validated code with no foreign key.
-        builder.Property(l => l.StoreId).HasColumnName("store_id").HasConversion(ValueConverters.StoreId)
-            .HasMaxLength(20).IsUnicode(false).IsRequired();
-
         builder.Property(l => l.Name).HasColumnName("name").HasMaxLength(SavedList.MaxNameLength).IsRequired();
         builder.Property(l => l.CreatedUtc).HasColumnName("created_utc");
         builder.HasIndex(l => l.CustomerId).HasDatabaseName("ix_saved_lists_customer_id");

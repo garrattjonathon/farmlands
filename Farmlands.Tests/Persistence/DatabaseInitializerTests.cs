@@ -10,7 +10,6 @@ namespace Farmlands.Tests.Persistence;
 
 public sealed class DatabaseInitializerTests : IAsyncLifetime
 {
-    private static readonly string SeedPath = Path.Combine(AppContext.BaseDirectory, "product-assistant-seed.json");
     private readonly string _database = $"Farmlands_Tests_{Guid.NewGuid():N}";
 
     public Task InitializeAsync() => Task.CompletedTask;
@@ -64,6 +63,28 @@ public sealed class DatabaseInitializerTests : IAsyncLifetime
     }
 
     [LocalDbFact]
+    public async Task Loads_every_tag_and_keeps_the_awkward_products_intact()
+    {
+        await Initialise();
+
+        await using var read = LocalDb.CreateContext(_database);
+        Assert.Equal(140, await read.Database.SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM product_tags").SingleAsync());
+
+        var old = await read.Products.SingleAsync(p => p.Sku == Sku.Create("FEN-1016"));
+        Assert.Equal(StockStatus.Discontinued, old.StockStatus);
+        Assert.False(old.IsAvailableToOrder);
+        Assert.Equal(Sku.Create("FEN-1001"), old.Attributes.ReplacedBy);
+
+        var netting = await read.Products.SingleAsync(p => p.Sku == Sku.Create("FEN-1004"));
+        Assert.Equal(100m, netting.Attributes.LengthM);
+        Assert.Equal(90m, netting.Attributes.HeightCm);
+        Assert.Equal(UnitOfMeasure.Roll, netting.Unit);
+
+        var barbed = await read.Products.SingleAsync(p => p.Sku == Sku.Create("FEN-1006"));
+        Assert.False(barbed.IsAvailableToOrder);
+    }
+
+    [LocalDbFact]
     public async Task Initialising_twice_does_not_duplicate_anything()
     {
         await Initialise();
@@ -106,7 +127,6 @@ public sealed class DatabaseInitializerTests : IAsyncLifetime
         await using var read = LocalDb.CreateContext(_database);
         var list = await read.SavedLists.SingleAsync(l => l.Id == id);
         Assert.Equal(Customer.DefaultId, list.CustomerId);
-        Assert.Equal(StoreId.Create("STR-01"), list.StoreId);
         Assert.Equal(2, list.Items.Count);
         Assert.Equal(60, list.Items.Single(i => i.ProductId == postId).Quantity.Value);
     }
@@ -144,7 +164,7 @@ public sealed class DatabaseInitializerTests : IAsyncLifetime
     private async Task Initialise()
     {
         await using var db = LocalDb.CreateContext(_database);
-        await DatabaseInitializer.InitializeAsync(db, SeedPath);
+        await DatabaseInitializer.InitializeAsync(db);
     }
 
     private async Task<(ProductId Post, ProductId Wire)> TwoProductIds()
@@ -159,7 +179,6 @@ public sealed class DatabaseInitializerTests : IAsyncLifetime
         SavedList.Create(
             id,
             customerId,
-            StoreId.Create("STR-01"),
             "Back paddock fence",
             new DateTimeOffset(2026, 11, 2, 21, 15, 0, TimeSpan.Zero),
             [new SavedListItem(first, Quantity.Create(60)), new SavedListItem(second, Quantity.Create(2))]);

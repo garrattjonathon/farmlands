@@ -13,9 +13,7 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    await DatabaseInitializer.InitializeAsync(
-        scope.ServiceProvider.GetRequiredService<FarmlandsDbContext>(),
-        Path.Combine(AppContext.BaseDirectory, "product-assistant-seed.json"));
+    await DatabaseInitializer.InitializeAsync(scope.ServiceProvider.GetRequiredService<FarmlandsDbContext>());
 }
 
 // Configure the HTTP request pipeline.

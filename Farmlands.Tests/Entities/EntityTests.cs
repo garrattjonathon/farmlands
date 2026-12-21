@@ -58,7 +58,6 @@ public class SavedListTests
         SavedList.Create(
             ListId.New(),
             CustomerId.Create(1),
-            StoreId.Create("STR-01"),
             name,
             created ?? Utc,
             items ?? [new SavedListItem(ProductId.Create(1), Quantity.Create(60))]);

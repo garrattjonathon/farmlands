@@ -26,6 +26,7 @@ public class SchemaTests
 
     [Theory]
     [InlineData("[stores]")]
+    [InlineData("store_id")]
     [InlineData("outbox")]
     [InlineData("processed_messages")]
     [InlineData("dead_letter")]

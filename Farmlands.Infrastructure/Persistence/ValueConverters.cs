@@ -15,8 +15,6 @@ internal static class ValueConverters
 
     public static readonly ValueConverter<CustomerId, int> CustomerId = new(v => v.Value, v => Domain.ValueObjects.CustomerId.Create(v));
 
-    public static readonly ValueConverter<StoreId, string> StoreId = new(v => v.Value, v => Domain.ValueObjects.StoreId.Create(v));
-
     public static readonly ValueConverter<Quantity, int> Quantity = new(v => v.Value, v => Domain.ValueObjects.Quantity.Create(v));
 
     public static readonly ValueConverter<ProductAttributes, string> ProductAttributes = new(v => v.ToJson(), v => Domain.ValueObjects.ProductAttributes.FromJson(v));
