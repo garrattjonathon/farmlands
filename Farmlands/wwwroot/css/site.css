@@ -396,6 +396,13 @@ tr.discontinued .sku {
   margin-bottom: 1.5rem;
 }
 
+.order-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--muted);

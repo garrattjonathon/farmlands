@@ -20,6 +20,13 @@ public sealed class SavedList
 
     public IReadOnlyList<SavedListItem> Items => _items;
 
+    /// <summary>True when both lists have the same products in the same quantities. Order and name do not matter.</summary>
+    public bool HasSameItemsAs(IEnumerable<SavedListItem> items)
+    {
+        var other = items.ToHashSet();
+        return other.Count == _items.Count && _items.All(other.Contains);
+    }
+
     public static SavedList Create(
         ListId id,
         CustomerId customerId,

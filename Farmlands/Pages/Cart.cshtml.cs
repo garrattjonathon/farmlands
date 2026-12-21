@@ -89,13 +89,16 @@ public class CartModel(
         {
             await savedOrders.SaveAsync(CustomerId.Create(customer.Id), name, cart.Items, cancellationToken);
         }
+        catch (DuplicateOrderException duplicate)
+        {
+            return Problem($"You already have a saved order with exactly these products and quantities: \"{duplicate.ExistingName}\".");
+        }
         catch (ArgumentException)
         {
             return Problem("That order could not be saved. Check the name and try again.");
         }
 
-        CartSession.Save(HttpContext.Session, new Cart());
-        TempData["Notice"] = $"Saved \"{name}\".";
+        TempData["Notice"] = $"Saved \"{name}\". Your cart still has these items.";
         return RedirectToPage("/SavedOrders");
     }
 

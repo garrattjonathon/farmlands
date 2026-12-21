@@ -91,6 +91,36 @@ public class SavedListTests
     [Fact]
     public void Blank_name_is_rejected() => Assert.ThrowsAny<ArgumentException>(() => Make(name: " "));
 
+    private static SavedListItem Item(int product, int quantity) => new(ProductId.Create(product), Quantity.Create(quantity));
+
+    [Fact]
+    public void Has_the_same_items_whatever_the_order_or_name()
+    {
+        var list = Make([Item(1, 60), Item(2, 4)], name: "Back paddock");
+
+        Assert.True(list.HasSameItemsAs([Item(2, 4), Item(1, 60)]));
+    }
+
+    [Theory]
+    [InlineData(1, 60, 2, 5)]
+    [InlineData(1, 61, 2, 4)]
+    [InlineData(1, 60, 3, 4)]
+    public void Does_not_have_the_same_items_when_a_quantity_or_product_differs(int p1, int q1, int p2, int q2)
+    {
+        var list = Make([Item(1, 60), Item(2, 4)]);
+
+        Assert.False(list.HasSameItemsAs([Item(p1, q1), Item(p2, q2)]));
+    }
+
+    [Fact]
+    public void Does_not_have_the_same_items_when_one_list_has_extra_lines()
+    {
+        var list = Make([Item(1, 60), Item(2, 4)]);
+
+        Assert.False(list.HasSameItemsAs([Item(1, 60)]));
+        Assert.False(list.HasSameItemsAs([Item(1, 60), Item(2, 4), Item(3, 1)]));
+    }
+
     [Fact]
     public void Non_utc_creation_time_is_rejected() =>
         Assert.ThrowsAny<ArgumentException>(() => Make(created: new DateTimeOffset(2026, 11, 3, 10, 15, 0, TimeSpan.FromHours(13))));
