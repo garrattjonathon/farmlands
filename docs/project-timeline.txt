@@ -1,0 +1,78 @@
+FARMLANDS PRODUCT ASSISTANT - HOW THE PROJECT WAS BUILT
+======================================================
+
+A short timeline of the approach, in the order it happened, taken from the git history.
+"You" means the work done directly by the author. "With Droid" means built with the
+Droid AI coding agent, working to your plan and decisions.
+
+BEFORE CODING
+-------------
+1. Created the repository on GitHub (private).
+2. Read the exercise brief and wrote plan.txt, an eight-step plan: web framework,
+   database and data, product page, search keywords, keyword matching, material
+   calculations, two options, tests (TDD).
+3. Added the brief, fencing_options.md and the seed data.
+
+FOUNDATION (You)
+----------------
+4. Created the ASP.NET Core Razor Pages project from the template.
+5. Moved the project to the repo root (removed the extra folder).
+
+DATA LAYER (With Droid)
+-----------------------
+6. Domain types that check themselves (SKU, amounts, quantities, stock, product
+   attributes), the SQL Server schema with EF Core, and seed loading. Tests written
+   alongside, including database tests on LocalDB.
+7. Added the default customer, Bob (id 1). Decided saved lists are never seeded.
+8. Showed the product catalogue on the home page.
+9. You adjusted the connection string, then removed the unused template pages.
+10. Switched seeding to a SQL script, and removed the store ID and stores table.
+11. Tidied the domain model: one folder, Money renamed Amount, and a database
+    diagram added (docs/database-schema.md).
+
+THE ASSISTANT (With Droid)
+--------------------------
+12. Keyword search, a rule-based question interpreter (the stand-in for an AI model,
+    behind IQuestionInterpreter), and the fence calculations with two options per
+    animal. The 2 ha sheep example was worked out by hand and matches the tests.
+    The model never picks products, and its output is validated first.
+    Tests went from 127 to 217.
+13. You reviewed the options and the placeholder numbers: good for now.
+
+CART AND SAVED ORDERS (With Droid)
+----------------------------------
+14. Customer section at the top right (Welcome Bob, Cart, Saved orders), a session
+    cart, "add to cart" on the Ask page, and saving orders. A cart test caught a JSON
+    bug (capital vs lower-case field names, so the cart came back empty) before any
+    page used it.
+15. A note on answers that are only keyword matches, with softer wording when the
+    customer typed only keywords.
+16. "Add to cart" on each saved order for re-ordering. Saving no longer clears the
+    cart. Duplicate orders (same products and quantities) are refused.
+    Tests went to 277.
+
+DELIVERY (With Droid)
+---------------------
+17. README (run, test, decisions, what is not built, AI use), scripts/run.ps1 (build,
+    check SQL Server, start Kestrel, open the browser), and removal of the error page
+    handler. The script was run for real and fixed once: it started the app in
+    Production instead of Development.
+18. run.bat to start it with one command.
+
+SCOPE DECISIONS ALONG THE WAY (You)
+-----------------------------------
+- SQL Server with EF Core. One default customer. No stores.
+- No messaging, outbox or processed-messages tables. Event-driven saving with an
+  idempotent handler is left as a future enhancement. The README says so openly, and
+  duplicate saves are refused in the meantime.
+- The cart lives in the session, so it is lost on restart.
+
+HOW IT WAS CHECKED
+------------------
+- Tests first for the calculations, cart and saved orders. 277 tests at the end.
+- The 2 ha sheep example checked by hand: 566 m of fence and 4 strain points; netting
+  option $4,013.50, electric option $3,185.80.
+- The run script was tested on LocalDB, including a busy port and an unreachable SQL
+  Server.
+- Not covered: the web pages have no automated tests, and the full flow (ask, add,
+  save, re-order) has not been clicked through in a browser.
