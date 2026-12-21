@@ -1,0 +1,10 @@
+@using Farmlands.ViewComponents
+@model CustomerBarModel
+
+<div class="customer-bar">
+    <span class="welcome">Welcome, <strong>@Model.Name</strong></span>
+    <nav class="customer-menu" aria-label="Customer menu">
+        <a asp-page="/Cart">Cart@(Model.CartLines > 0 ? $" ({Model.CartLines})" : "")</a>
+        <a asp-page="/SavedOrders">Saved orders</a>
+    </nav>
+</div>

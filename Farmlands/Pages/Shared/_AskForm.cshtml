@@ -1,0 +1,13 @@
+@using Farmlands.Assistant
+@model string?
+
+<form method="get" asp-page="/Ask" class="ask-form" role="search">
+    <input type="text" name="q" value="@Model" maxlength="@ProductAssistant.MaxQuestionLength" placeholder="@AskModel.ExampleQuestion" aria-label="Search the catalogue or ask a question" autofocus="@(ViewData["AskAutofocus"] is true)" />
+    <button type="submit">Ask</button>
+</form>
+<p class="examples">
+    Try:
+    <a asp-page="/Ask" asp-route-q="@AskModel.ExampleQuestion">@AskModel.ExampleQuestion</a>
+    <a asp-page="/Ask" asp-route-q="How much fence for 800m for cattle?">How much fence for 800m for cattle?</a>
+    <a asp-page="/Ask" asp-route-q="drench for lambs">drench for lambs</a>
+</p>

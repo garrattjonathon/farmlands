@@ -48,7 +48,8 @@ body {
 .site-header .container {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
 }
 
 .brand {
@@ -184,19 +185,37 @@ tr.discontinued .sku {
   padding: 0 0.4rem;
 }
 
-.nav {
+.nav,
+.customer-menu {
   display: flex;
   gap: 1rem;
-  margin-left: auto;
 }
 
-.nav a {
+.nav {
+  margin-left: 1.5rem;
+}
+
+.nav a,
+.customer-menu a {
   color: #fff;
   opacity: 0.85;
   text-decoration: none;
 }
 
-.nav a:hover {
+.customer-bar {
+  align-items: baseline;
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.customer-menu {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding-left: 1.25rem;
+}
+
+.nav a:hover,
+.customer-menu a:hover {
   opacity: 1;
   text-decoration: underline;
 }
@@ -293,6 +312,88 @@ tr.discontinued .sku {
 
 .assumptions {
   margin-top: 1.5rem;
+}
+
+.btn {
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--brand);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+}
+
+.btn-link {
+  background: none;
+  border: 0;
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 0.25rem 0.4rem;
+  text-decoration: underline;
+}
+
+.inline-form {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0;
+}
+
+.qty {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  padding: 0.25rem 0.4rem;
+  text-align: right;
+  width: 5rem;
+}
+
+.add-form {
+  margin-top: 0.75rem;
+}
+
+.save-panel {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.save-form {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.save-form input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  min-width: 18rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.saved-order {
+  margin-bottom: 1.5rem;
 }
 
 .site-footer {

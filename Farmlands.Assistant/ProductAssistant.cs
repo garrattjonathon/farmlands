@@ -53,7 +53,7 @@ public sealed class ProductAssistant(IQuestionInterpreter interpreter, IProductS
 
         if (!request.WantsFencing)
         {
-            return Matches(KeywordSearch.Search(request.Keywords, catalogue));
+            return Matches(KeywordSearch.Search(request.Keywords, catalogue)) with { QuestionWasKeywords = TextNormaliser.IsKeywordsOnly(question) };
         }
 
         var layout = request.AreaHectares is { } area ? FenceLayout.ForArea(area)

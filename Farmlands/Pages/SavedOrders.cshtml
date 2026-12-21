@@ -1,0 +1,59 @@
+@page
+@using System.Globalization
+@model SavedOrdersModel
+@{
+    ViewData["Title"] = "Saved orders";
+}
+
+<h1>Saved orders</h1>
+<p class="summary">Prices shown are today's prices, which can differ from the day you saved the order.</p>
+
+<partial name="_Notice" />
+
+@if (Model.Orders.Count == 0)
+{
+    <p class="empty">You have no saved orders yet. <a asp-page="/Ask">Ask the assistant</a> for a list, add it to your cart and save it.</p>
+}
+
+@foreach (var order in Model.Orders)
+{
+    <section class="option saved-order">
+        <h2>@order.Name</h2>
+        <p class="option-summary">Saved @order.CreatedUtc.ToLocalTime().ToString("d MMM yyyy 'at' h:mm tt", CultureInfo.InvariantCulture)</p>
+        <div class="table-wrap">
+            <table class="products lines">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="num">Qty</th>
+                        <th class="num">Price</th>
+                        <th class="num">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in order.Lines)
+                    {
+                        <tr>
+                            <td>
+                                <div class="name">@line.Name</div>
+                                <span class="sku">@line.Sku</span>
+                            </td>
+                            <td class="num">@line.Quantity <span class="description">@line.Unit.ToString().ToLowerInvariant()</span></td>
+                            <td class="num">@IndexModel.FormatPrice(line.UnitPrice)</td>
+                            <td class="num">@IndexModel.FormatPrice(line.UnitPrice * line.Quantity)</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3" class="num">Total</th>
+                        <th class="num">
+                            @IndexModel.FormatPrice(order.Total)
+                            <div class="gst">@(order.GstInclusive switch { true => "incl. GST", false => "excl. GST", null => "GST varies by line" })</div>
+                        </th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+}

@@ -95,6 +95,31 @@ public class ProductAssistantTests
         Assert.Contains("sheep", response.RecognisedKeywords);
     }
 
+    [Theory]
+    [InlineData("drench for my lambs", true)]
+    [InlineData("What do I need to fence 2ha for sheep?", false)]
+    [InlineData("fence for sheep", false)]
+    [InlineData("helicopter", false)]
+    [InlineData("", false)]
+    public async Task Flags_a_keyword_only_answer_as_outside_what_the_assistant_can_work_out(string question, bool expected)
+    {
+        var response = await Assistant().AskAsync(question);
+
+        Assert.Equal(expected, response.IsKeywordMatchOnly);
+    }
+
+    [Theory]
+    [InlineData("sheep netting", true)]
+    [InlineData("drench for my lambs", false)]
+    [InlineData("which drench for my lambs?", false)]
+    public async Task Notes_when_the_customer_typed_only_keywords(string question, bool expected)
+    {
+        var response = await Assistant().AskAsync(question);
+
+        Assert.True(response.IsKeywordMatchOnly);
+        Assert.Equal(expected, response.QuestionWasKeywords);
+    }
+
     [Fact]
     public async Task Says_so_when_nothing_matches()
     {

@@ -1,0 +1,16 @@
+@* Messages left by the previous request (post, redirect, get). Set ViewData["ShowCartLink"] to offer a link to the cart. *@
+@if (TempData["NoticeError"] is string error)
+{
+    <div class="callout callout-error" role="alert">@error</div>
+}
+
+@if (TempData["Notice"] is string notice)
+{
+    <div class="callout callout-info" role="status">
+        @notice
+        @if (ViewData["ShowCartLink"] is true)
+        {
+            <a asp-page="/Cart">View cart</a>
+        }
+    </div>
+}

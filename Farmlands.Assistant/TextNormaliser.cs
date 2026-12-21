@@ -60,13 +60,28 @@ public static class TextNormaliser
     public static IReadOnlyList<string> ExtractKeywords(string text) =>
         WordPattern.Matches(text.ToLowerInvariant())
             .Select(match => (Raw: match.Value, Normalised: Normalise(match.Value)))
-            .Where(word => word.Raw.Length > 1
-                && !char.IsDigit(word.Raw[0])
-                && !NoiseWords.Contains(word.Raw)
-                && !NoiseWords.Contains(word.Normalised))
+            .Where(word => IsKeyword(word.Raw, word.Normalised))
             .Select(word => word.Normalised)
             .Distinct(StringComparer.Ordinal)
             .ToList();
+
+    /// <summary>
+    /// True when the text is just search words, like "sheep netting". A sentence gives itself away with a
+    /// question mark or with filler words ("for", "my", "what"), numbers or units, which a keyword list lacks.
+    /// </summary>
+    public static bool IsKeywordsOnly(string text)
+    {
+        var words = WordPattern.Matches(text.ToLowerInvariant());
+        return words.Count > 0
+            && !text.Contains('?')
+            && words.All(match => IsKeyword(match.Value, Normalise(match.Value)));
+    }
+
+    private static bool IsKeyword(string raw, string normalised) =>
+        raw.Length > 1
+        && !char.IsDigit(raw[0])
+        && !NoiseWords.Contains(raw)
+        && !NoiseWords.Contains(normalised);
 
     private static string Singular(string word)
     {

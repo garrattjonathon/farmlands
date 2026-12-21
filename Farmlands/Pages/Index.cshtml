@@ -7,6 +7,7 @@
 }
 
 <h1>Product catalogue</h1>
+<partial name="_AskForm" model="(string?)null" />
 <p class="summary">@Model.Items.Count products in @groups.Count categories</p>
 
 @if (Model.Items.Count == 0)

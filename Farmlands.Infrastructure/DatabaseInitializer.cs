@@ -1,4 +1,5 @@
 using Farmlands.Domain.Model;
+using Farmlands.Infrastructure.Orders;
 using Farmlands.Infrastructure.Persistence;
 using Farmlands.Infrastructure.Queries;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,9 @@ public static class DatabaseInitializer
         services.AddDbContext<FarmlandsDbContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<IProductCatalogue, ProductCatalogue>();
         services.AddScoped<Assistant.IProductSource, EfProductSource>();
+        services.AddScoped<ICurrentCustomer, CurrentCustomer>();
+        services.AddSingleton(TimeProvider.System);
+        services.AddScoped<ISavedOrderService, SavedOrderService>();
         return services;
     }
 

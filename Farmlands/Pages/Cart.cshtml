@@ -1,0 +1,101 @@
+@page
+@using Farmlands.Domain.Model
+@model CartModel
+@{
+    ViewData["Title"] = "Cart";
+    var review = Model.Review;
+}
+
+<h1>Cart</h1>
+<p class="summary">Check the list, change quantities, then save it as an order.</p>
+
+<partial name="_Notice" />
+
+@if (review.Lines.Count == 0)
+{
+    <p class="empty">Your cart is empty. <a asp-page="/Ask">Ask the assistant</a> for a list, or <a asp-page="/Index">browse the catalogue</a>.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="products lines">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th class="num">Quantity</th>
+                    <th class="num">Price</th>
+                    <th class="num">Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var line in review.Lines)
+                {
+                    <tr class="@(line.Status == CartLineStatus.Unavailable ? "discontinued" : null)">
+                        <td>
+                            <div class="name">@line.Name</div>
+                            <div>
+                                @if (line.Sku.Length > 0)
+                                {
+                                    <span class="sku">@line.Sku</span>
+                                }
+                                @if (line.Status != CartLineStatus.Available)
+                                {
+                                    <span class="badge @CartModel.StatusCss(line.Status)">@CartModel.StatusLabel(line.Status)</span>
+                                    <span class="description">@line.Note</span>
+                                }
+                            </div>
+                        </td>
+                        <td class="num">
+                            <form method="post" asp-page-handler="Update" class="inline-form">
+                                <input type="hidden" name="productId" value="@line.ProductId" />
+                                <input type="number" name="quantity" value="@line.Quantity" min="1" max="@Cart.MaxQuantityPerLine" aria-label="Quantity of @line.Name" class="qty" />
+                                <button type="submit" class="btn btn-secondary">Update</button>
+                            </form>
+                            <div class="description">@line.Unit.ToString().ToLowerInvariant()</div>
+                        </td>
+                        <td class="num">@(line.Status == CartLineStatus.Unavailable ? "" : IndexModel.FormatPrice(line.UnitPrice.ToDecimal()))</td>
+                        <td class="num">@(line.Status == CartLineStatus.Unavailable ? "" : IndexModel.FormatPrice(line.LineTotal.ToDecimal()))</td>
+                        <td class="num">
+                            <form method="post" asp-page-handler="Remove" class="inline-form">
+                                <input type="hidden" name="productId" value="@line.ProductId" />
+                                <button type="submit" class="btn btn-link">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="num">Total</th>
+                    <th class="num">
+                        @IndexModel.FormatPrice(review.Total.ToDecimal())
+                        <div class="gst">@(review.GstInclusive switch { true => "incl. GST", false => "excl. GST", null => "GST varies by line" })</div>
+                    </th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    @if (review.Lines.Any(l => l.Status is CartLineStatus.Short or CartLineStatus.OutOfStock))
+    {
+        <p class="stock-warning">Some items are short of stock. You can still save the order, but check with the store first.</p>
+    }
+
+    @if (!review.CanSave)
+    {
+        <p class="stock-warning">Remove the products that are no longer sold before you save.</p>
+    }
+
+    <div class="save-panel">
+        <form method="post" asp-page-handler="Save" class="save-form">
+            <label for="order-name">Order name</label>
+            <input id="order-name" asp-for="OrderName" maxlength="@SavedList.MaxNameLength" placeholder="@Model.DefaultOrderName" />
+            <button type="submit" class="btn" disabled="@(!review.CanSave)">Save order</button>
+        </form>
+        <form method="post" asp-page-handler="Clear">
+            <button type="submit" class="btn btn-link">Empty cart</button>
+        </form>
+    </div>
+}

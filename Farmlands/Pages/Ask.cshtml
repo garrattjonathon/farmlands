@@ -4,25 +4,29 @@
 @model AskModel
 @{
     ViewData["Title"] = "Ask the assistant";
+    ViewData["AskAutofocus"] = true;
+    ViewData["ShowCartLink"] = true;
     var response = Model.Answer;
 }
 
 <h1>Ask the assistant</h1>
 <p class="summary">Ask in plain language, or type a few keywords such as "sheep netting".</p>
 
-<form method="get" class="ask-form">
-    <input type="text" name="q" value="@Model.Q" maxlength="@ProductAssistant.MaxQuestionLength" placeholder="@AskModel.ExampleQuestion" aria-label="Your question" autofocus />
-    <button type="submit">Ask</button>
-</form>
-<p class="examples">
-    Try:
-    <a asp-page="/Ask" asp-route-q="@AskModel.ExampleQuestion">@AskModel.ExampleQuestion</a>
-    <a asp-page="/Ask" asp-route-q="How much fence for 800m for cattle?">How much fence for 800m for cattle?</a>
-    <a asp-page="/Ask" asp-route-q="drench for lambs">drench for lambs</a>
-</p>
+<partial name="_AskForm" model="Model.Q" />
+
+<partial name="_Notice" />
 
 @if (response is not null)
 {
+    @if (response.IsKeywordMatchOnly && response.QuestionWasKeywords)
+    {
+        <div class="callout" role="note">Showing products that match your keywords. I can also build a fence list if you ask a question such as <a asp-page="/Ask" asp-route-q="@AskModel.ExampleQuestion">@AskModel.ExampleQuestion</a></div>
+    }
+    else if (response.IsKeywordMatchOnly)
+    {
+        <div class="callout callout-warning" role="note"><strong>Outside what I can work out.</strong> I can only build lists for fencing questions, so these products are matched on keywords alone and may not answer your question.</div>
+    }
+
     <div class="callout @(response.Kind == ResponseKind.CouldNotHelp ? "callout-error" : "callout-info")">@response.Message</div>
 
     @foreach (var warning in response.Warnings)
@@ -94,6 +98,12 @@
                             <li>@note</li>
                         }
                     </ul>
+
+                    <form method="post" asp-page-handler="AddOption" class="add-form">
+                        <input type="hidden" name="Q" value="@Model.Q" />
+                        <input type="hidden" name="option" value="@option.Name" />
+                        <button type="submit" class="btn">Add this list to cart</button>
+                    </form>
                 </section>
             }
         </div>
@@ -129,6 +139,13 @@
                                             <span class="badge @AskModel.AvailabilityCss(tool.Availability)">@AskModel.AvailabilityLabel(tool.Availability)</span>
                                         }
                                     </td>
+                                    <td class="num">
+                                        <form method="post" asp-page-handler="AddProduct" class="inline-form">
+                                            <input type="hidden" name="Q" value="@Model.Q" />
+                                            <input type="hidden" name="sku" value="@tool.Sku" />
+                                            <button type="submit" class="btn btn-secondary">Add</button>
+                                        </form>
+                                    </td>
                                 </tr>
                             }
                         </tbody>
@@ -151,6 +168,7 @@
                             <th class="num">Price (NZD)</th>
                             <th>Availability</th>
                             <th>Matched</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -172,6 +190,16 @@
                                     @foreach (var keyword in match.MatchedKeywords)
                                     {
                                         <span class="tag">@keyword</span>
+                                    }
+                                </td>
+                                <td class="num">
+                                    @if (product.Status == Farmlands.Domain.Model.ProductStatus.Active)
+                                    {
+                                        <form method="post" asp-page-handler="AddProduct" class="inline-form">
+                                            <input type="hidden" name="Q" value="@Model.Q" />
+                                            <input type="hidden" name="sku" value="@product.Sku" />
+                                            <button type="submit" class="btn btn-secondary">Add</button>
+                                        </form>
                                     }
                                 </td>
                             </tr>
