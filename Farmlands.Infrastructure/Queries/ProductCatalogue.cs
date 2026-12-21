@@ -1,4 +1,4 @@
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 using Farmlands.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -41,8 +41,8 @@ public sealed class ProductCatalogue(FarmlandsDbContext db) : IProductCatalogue
                 row.CategoryName,
                 row.Product.Description,
                 row.Product.Unit,
-                row.Product.Price.Amount.ToDecimal(),
-                row.Product.Price.GstInclusive,
+                row.Product.Price.ToDecimal(),
+                row.Product.GstInclusive,
                 row.Product.StockStatus,
                 row.Product.Tags.Select(tag => tag.Value).Order(StringComparer.Ordinal).ToList()))
             .ToList();

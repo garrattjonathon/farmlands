@@ -1,8 +1,4 @@
-using Farmlands.Domain.ValueObjects;
-
-namespace Farmlands.Domain.Lists;
-
-public sealed record SavedListItem(ProductId ProductId, Quantity Quantity);
+namespace Farmlands.Domain.Model;
 
 public sealed class SavedList
 {

@@ -1,4 +1,4 @@
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 using Farmlands.Infrastructure.Queries;
 
 namespace Farmlands.Tests.Persistence;

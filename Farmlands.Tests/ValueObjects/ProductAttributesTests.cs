@@ -1,4 +1,4 @@
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 
 namespace Farmlands.Tests.ValueObjects;
 

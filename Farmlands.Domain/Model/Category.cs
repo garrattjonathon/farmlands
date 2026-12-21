@@ -1,6 +1,4 @@
-using Farmlands.Domain.ValueObjects;
-
-namespace Farmlands.Domain.Catalog;
+namespace Farmlands.Domain.Model;
 
 public sealed class Category
 {

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Farmlands.Domain.ValueObjects;
+namespace Farmlands.Domain.Model;
 
 /// <summary>
 /// The free-form attribute bag on a product. Keys the calculations rely on are type-checked on

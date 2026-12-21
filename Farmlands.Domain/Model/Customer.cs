@@ -1,6 +1,4 @@
-using Farmlands.Domain.ValueObjects;
-
-namespace Farmlands.Domain.Customers;
+namespace Farmlands.Domain.Model;
 
 public sealed class Customer
 {

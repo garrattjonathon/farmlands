@@ -1,4 +1,4 @@
-using Farmlands.Domain.Customers;
+using Farmlands.Domain.Model;
 using Farmlands.Infrastructure.Persistence;
 using Farmlands.Infrastructure.Queries;
 using Microsoft.EntityFrameworkCore;

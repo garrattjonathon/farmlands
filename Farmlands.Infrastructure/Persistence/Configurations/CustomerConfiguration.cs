@@ -1,4 +1,4 @@
-using Farmlands.Domain.Customers;
+using Farmlands.Domain.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

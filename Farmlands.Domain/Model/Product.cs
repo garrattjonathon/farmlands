@@ -1,6 +1,4 @@
-using Farmlands.Domain.ValueObjects;
-
-namespace Farmlands.Domain.Catalog;
+namespace Farmlands.Domain.Model;
 
 public sealed class Product
 {
@@ -25,7 +23,9 @@ public sealed class Product
 
     public UnitOfMeasure Unit { get; private set; }
 
-    public Price Price { get; private set; } = null!;
+    public Amount Price { get; private set; } = null!;
+
+    public bool GstInclusive { get; private set; }
 
     public StockLevel Stock { get; private set; } = null!;
 
@@ -46,7 +46,8 @@ public sealed class Product
         CategoryId categoryId,
         string? description,
         UnitOfMeasure unit,
-        Price price,
+        Amount price,
+        bool gstInclusive,
         StockLevel stock,
         ProductStatus status,
         ProductAttributes attributes,
@@ -73,6 +74,7 @@ public sealed class Product
             Description = trimmedDescription,
             Unit = unit,
             Price = price,
+            GstInclusive = gstInclusive,
             Stock = stock,
             Status = status,
             Attributes = attributes,

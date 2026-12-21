@@ -1,5 +1,4 @@
-using Farmlands.Domain.Catalog;
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -35,11 +34,8 @@ internal sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.Unit).HasColumnName("unit").HasConversion<string>().HasMaxLength(20).IsUnicode(false);
         builder.Property(p => p.Status).HasColumnName("status").HasConversion<string>().HasMaxLength(20).IsUnicode(false);
 
-        builder.ComplexProperty(p => p.Price, price =>
-        {
-            price.Property(x => x.GstInclusive).HasColumnName("gst_inclusive");
-            price.ComplexProperty(x => x.Amount).Property(x => x.Cents).HasColumnName("price_cents");
-        });
+        builder.Property(p => p.Price).HasColumnName("price_cents").HasConversion(ValueConverters.Amount);
+        builder.Property(p => p.GstInclusive).HasColumnName("gst_inclusive");
 
         builder.ComplexProperty(p => p.Stock, stock =>
         {

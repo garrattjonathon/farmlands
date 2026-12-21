@@ -1,5 +1,5 @@
 using System.Globalization;
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 using Farmlands.Infrastructure.Queries;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

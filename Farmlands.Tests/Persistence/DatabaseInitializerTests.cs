@@ -1,6 +1,4 @@
-using Farmlands.Domain.Customers;
-using Farmlands.Domain.Lists;
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 using Farmlands.Infrastructure;
 using Farmlands.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
@@ -55,7 +53,7 @@ public sealed class DatabaseInitializerTests : IAsyncLifetime
 
         await using var read = LocalDb.CreateContext(_database);
         var post = await read.Products.SingleAsync(p => p.Sku == Sku.Create("FEN-1001"));
-        Assert.Equal(1490, post.Price.Amount.Cents);
+        Assert.Equal(1490, post.Price.Cents);
         Assert.Equal(StockStatus.InStock, post.StockStatus);
         Assert.Equal(1.8m, post.Attributes.LengthM);
         Assert.Equal(4, post.Tags.Count);

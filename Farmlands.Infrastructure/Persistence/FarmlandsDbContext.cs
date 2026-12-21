@@ -1,6 +1,4 @@
-using Farmlands.Domain.Catalog;
-using Farmlands.Domain.Customers;
-using Farmlands.Domain.Lists;
+using Farmlands.Domain.Model;
 using Microsoft.EntityFrameworkCore;
 
 namespace Farmlands.Infrastructure.Persistence;

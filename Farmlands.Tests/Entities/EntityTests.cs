@@ -1,13 +1,10 @@
-using Farmlands.Domain.Catalog;
-using Farmlands.Domain.Customers;
-using Farmlands.Domain.Lists;
-using Farmlands.Domain.ValueObjects;
+using Farmlands.Domain.Model;
 
 namespace Farmlands.Tests.Entities;
 
 public class ProductTests
 {
-    private static Product Make(int onHand = 10, int reorder = 5, ProductStatus status = ProductStatus.Active, string name = "Post", IEnumerable<Tag>? tags = null) =>
+    private static Product Make(int onHand = 10, int reorder = 5, ProductStatus status = ProductStatus.Active, string name = "Post", IEnumerable<Tag>? tags = null, bool gstInclusive = true) =>
         Product.Create(
             ProductId.Create(1),
             Sku.Create("FEN-1001"),
@@ -15,7 +12,8 @@ public class ProductTests
             CategoryId.Create("fencing"),
             "A post",
             UnitOfMeasure.Each,
-            new Price(Money.FromDecimal(14.9m), true),
+            Amount.FromDecimal(14.9m),
+            gstInclusive,
             StockLevel.Create(onHand, reorder),
             status,
             ProductAttributes.Empty,
@@ -36,6 +34,15 @@ public class ProductTests
         Assert.True(Make(1, 5).IsAvailableToOrder);
         Assert.False(Make(0, 5).IsAvailableToOrder);
         Assert.False(Make(20, 5, ProductStatus.Discontinued).IsAvailableToOrder);
+    }
+
+    [Fact]
+    public void Holds_price_and_gst_flag()
+    {
+        var included = Make();
+        Assert.Equal(1490, included.Price.Cents);
+        Assert.True(included.GstInclusive);
+        Assert.False(Make(gstInclusive: false).GstInclusive);
     }
 
     [Fact]
