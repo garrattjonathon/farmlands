@@ -11,7 +11,13 @@ You need:
 - the **.NET 10 SDK**
 - **SQL Server** the app can reach: a default local instance (`localhost`), SQL Express or LocalDB
 
-The quickest way, from the repository root in PowerShell:
+The quickest way is to double-click `run.bat` in the repository root, or run it from a terminal:
+
+```powershell
+.\run.bat
+```
+
+`run.bat` starts PowerShell with the right settings and runs `scripts\run.ps1`. It passes any options on, and if it fails when double-clicked it waits for a key press so you can read the message. You can also call the script directly:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run.ps1
@@ -29,7 +35,7 @@ The script checks the SDK, checks SQL Server is reachable, checks the port is fr
 For LocalDB, for example:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\run.ps1 -ConnectionString "Server=(localdb)\MSSQLLocalDB;Database=farmlands;Trusted_Connection=True;TrustServerCertificate=True"
+.\run.bat -ConnectionString "Server=(localdb)\MSSQLLocalDB;Database=farmlands;Trusted_Connection=True;TrustServerCertificate=True"
 ```
 
 Without the script:
