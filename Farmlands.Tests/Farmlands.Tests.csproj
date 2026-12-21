@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Farmlands.Assistant\Farmlands.Assistant.csproj" />
     <ProjectReference Include="..\Farmlands.Domain\Farmlands.Domain.csproj" />
     <ProjectReference Include="..\Farmlands.Infrastructure\Farmlands.Infrastructure.csproj" />
   </ItemGroup>

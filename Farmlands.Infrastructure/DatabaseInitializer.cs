@@ -14,6 +14,7 @@ public static class DatabaseInitializer
     {
         services.AddDbContext<FarmlandsDbContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<IProductCatalogue, ProductCatalogue>();
+        services.AddScoped<Assistant.IProductSource, EfProductSource>();
         return services;
     }
 

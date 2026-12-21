@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Farmlands.Assistant/Farmlands.Assistant.csproj" />
   <Project Path="Farmlands.Domain/Farmlands.Domain.csproj" />
   <Project Path="Farmlands.Infrastructure/Farmlands.Infrastructure.csproj" />
   <Project Path="Farmlands.Tests/Farmlands.Tests.csproj" />

@@ -184,6 +184,117 @@ tr.discontinued .sku {
   padding: 0 0.4rem;
 }
 
+.nav {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.nav a {
+  color: #fff;
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.ask-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.ask-form input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  flex: 1;
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+}
+
+.ask-form button {
+  background: var(--brand);
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+}
+
+.examples {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.examples a {
+  margin-right: 0.9rem;
+}
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.callout-info { border-left-color: var(--green); }
+.callout-warning { border-left-color: #c58a00; background: var(--amber-bg); }
+.callout-error { border-left-color: var(--red); background: var(--red-bg); }
+
+.options {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  margin: 1.25rem 0;
+}
+
+.option h2,
+.assumptions h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.25rem;
+}
+
+.option-summary,
+.trade-off {
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+
+.lines {
+  min-width: 0;
+}
+
+.lines tfoot th {
+  background: #fafbfa;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+.stock-warning {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.notes,
+.assumptions ul {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.assumptions {
+  margin-top: 1.5rem;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--muted);

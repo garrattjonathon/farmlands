@@ -1,3 +1,4 @@
+using Farmlands.Assistant;
 using Farmlands.Infrastructure;
 using Farmlands.Infrastructure.Persistence;
 
@@ -8,6 +9,10 @@ builder.Services.AddRazorPages();
 builder.Services.AddFarmlandsInfrastructure(
     builder.Configuration.GetConnectionString("Farmlands")
     ?? throw new InvalidOperationException("Connection string 'Farmlands' is missing from configuration."));
+
+// The rule-based interpreter stands in for an AI model. Register a model-backed IQuestionInterpreter here instead to use one.
+builder.Services.AddSingleton<IQuestionInterpreter, RuleBasedInterpreter>();
+builder.Services.AddScoped<IProductAssistant, ProductAssistant>();
 
 var app = builder.Build();
 

@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\Farmlands.Assistant\Farmlands.Assistant.csproj" />
     <ProjectReference Include="..\Farmlands.Domain\Farmlands.Domain.csproj" />
   </ItemGroup>
 

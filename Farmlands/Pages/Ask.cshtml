@@ -1,0 +1,189 @@
+@page
+@using Farmlands.Assistant
+@using Farmlands.Assistant.Fencing
+@model AskModel
+@{
+    ViewData["Title"] = "Ask the assistant";
+    var response = Model.Answer;
+}
+
+<h1>Ask the assistant</h1>
+<p class="summary">Ask in plain language, or type a few keywords such as "sheep netting".</p>
+
+<form method="get" class="ask-form">
+    <input type="text" name="q" value="@Model.Q" maxlength="@ProductAssistant.MaxQuestionLength" placeholder="@AskModel.ExampleQuestion" aria-label="Your question" autofocus />
+    <button type="submit">Ask</button>
+</form>
+<p class="examples">
+    Try:
+    <a asp-page="/Ask" asp-route-q="@AskModel.ExampleQuestion">@AskModel.ExampleQuestion</a>
+    <a asp-page="/Ask" asp-route-q="How much fence for 800m for cattle?">How much fence for 800m for cattle?</a>
+    <a asp-page="/Ask" asp-route-q="drench for lambs">drench for lambs</a>
+</p>
+
+@if (response is not null)
+{
+    <div class="callout @(response.Kind == ResponseKind.CouldNotHelp ? "callout-error" : "callout-info")">@response.Message</div>
+
+    @foreach (var warning in response.Warnings)
+    {
+        <div class="callout callout-warning">@warning</div>
+    }
+
+    @if (response.Plan is { } plan)
+    {
+        <div class="options">
+            @foreach (var option in plan.Options)
+            {
+                <section class="option">
+                    <h2>@option.Name</h2>
+                    <p class="option-summary">@option.Summary</p>
+                    <p class="trade-off"><strong>Trade-off:</strong> @option.TradeOff</p>
+
+                    <div class="table-wrap">
+                        <table class="products lines">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th class="num">Qty</th>
+                                    <th class="num">Price</th>
+                                    <th class="num">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var line in option.Lines)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="name">@line.Name</div>
+                                            <div class="description">@line.Purpose</div>
+                                            <div><span class="sku">@line.Sku</span>
+                                                @if (line.Availability != LineAvailability.Available)
+                                                {
+                                                    <span class="badge @AskModel.AvailabilityCss(line.Availability)">@AskModel.AvailabilityLabel(line.Availability)</span>
+                                                    <span class="description">@line.StockNote</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="num">@line.Quantity <span class="description">@line.Unit.ToString().ToLowerInvariant()</span></td>
+                                        <td class="num">@IndexModel.FormatPrice(line.UnitPrice.ToDecimal())</td>
+                                        <td class="num">@IndexModel.FormatPrice(line.LineTotal.ToDecimal())</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3" class="num">Total</th>
+                                    <th class="num">
+                                        @IndexModel.FormatPrice(option.Total.ToDecimal())
+                                        <div class="gst">@(option.GstInclusive switch { true => "incl. GST", false => "excl. GST", null => "GST varies by line" })</div>
+                                    </th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    @if (!option.AllAvailable)
+                    {
+                        <p class="stock-warning">Some items are short of stock. Check with the store before you rely on this list.</p>
+                    }
+
+                    <ul class="notes">
+                        @foreach (var note in option.Notes)
+                        {
+                            <li>@note</li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+
+        <section class="assumptions">
+            <h2>How this was worked out</h2>
+            <ul>
+                @foreach (var assumption in plan.Assumptions)
+                {
+                    <li>@assumption</li>
+                }
+            </ul>
+        </section>
+
+        @if (plan.OptionalTools.Count > 0)
+        {
+            <section class="assumptions">
+                <h2>Tools you may also need <span class="count">not in the totals</span></h2>
+                <div class="table-wrap">
+                    <table class="products lines">
+                        <tbody>
+                            @foreach (var tool in plan.OptionalTools)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="name">@tool.Name</div>
+                                        <div class="description">@tool.Purpose</div>
+                                    </td>
+                                    <td class="num">@IndexModel.FormatPrice(tool.UnitPrice.ToDecimal())</td>
+                                    <td>
+                                        @if (tool.Availability != LineAvailability.Available)
+                                        {
+                                            <span class="badge @AskModel.AvailabilityCss(tool.Availability)">@AskModel.AvailabilityLabel(tool.Availability)</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        }
+    }
+
+    @if (response.Matches.Count > 0)
+    {
+        <section class="assumptions">
+            <h2>Matching products <span class="count">@response.Matches.Count</span></h2>
+            <div class="table-wrap">
+                <table class="products">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Product</th>
+                            <th class="num">Price (NZD)</th>
+                            <th>Availability</th>
+                            <th>Matched</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var match in response.Matches)
+                        {
+                            var product = match.Product;
+                            <tr>
+                                <td class="sku">@product.Sku</td>
+                                <td>
+                                    <div class="name">@product.Name</div>
+                                    <div class="description">@product.Description</div>
+                                </td>
+                                <td class="num">
+                                    @IndexModel.FormatPrice(product.Price.ToDecimal())
+                                    <div class="gst">@(product.GstInclusive ? "incl. GST" : "excl. GST")</div>
+                                </td>
+                                <td><span class="badge @IndexModel.StockCss(product.StockStatus)">@IndexModel.StockLabel(product.StockStatus)</span></td>
+                                <td>
+                                    @foreach (var keyword in match.MatchedKeywords)
+                                    {
+                                        <span class="tag">@keyword</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+
+    @if (response.UnrecognisedKeywords.Count > 0)
+    {
+        <p class="summary">Words I didn't recognise: @string.Join(", ", response.UnrecognisedKeywords)</p>
+    }
+}
